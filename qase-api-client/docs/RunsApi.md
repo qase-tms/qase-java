@@ -16,11 +16,11 @@ All URIs are relative to *https://api.qase.io/v1*
 
 <a id="completeRun"></a>
 # **completeRun**
-> BaseResponse completeRun(code, id)
+> RunCompleteResponse completeRun(code, id)
 
 Complete a specific run
 
-This method allows to complete a specific run. 
+This method allows to complete a specific run.  &#x60;result.completion&#x60; is &#x60;pending_complete&#x60; while bulk results for the run are still in the queue: the run completes after the last of them. Otherwise it is the status of the finished run (&#x60;passed&#x60;, &#x60;failed&#x60;, &#x60;aborted&#x60;), the same value as &#x60;status_text&#x60; of the run. 
 
 ### Example
 ```java
@@ -47,7 +47,7 @@ public class Example {
     String code = "code_example"; // String | Code of project, where to search entities.
     Integer id = 56; // Integer | Identifier.
     try {
-      BaseResponse result = apiInstance.completeRun(code, id);
+      RunCompleteResponse result = apiInstance.completeRun(code, id);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RunsApi#completeRun");
@@ -69,7 +69,7 @@ public class Example {
 
 ### Return type
 
-[**BaseResponse**](BaseResponse.md)
+[**RunCompleteResponse**](RunCompleteResponse.md)
 
 ### Authorization
 

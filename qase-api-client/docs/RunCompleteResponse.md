@@ -1,6 +1,6 @@
 
 
-# UuidResponse1
+# RunCompleteResponse
 
 
 ## Properties
@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **Boolean** |  |  [optional] |
-|**result** | [**UuidResponseAllOfResult**](UuidResponseAllOfResult.md) |  |  [optional] |
+|**result** | [**RunCompleteResponseAllOfResult**](RunCompleteResponseAllOfResult.md) |  |  [optional] |
 
 
 

@@ -29,6 +29,7 @@ import java.io.IOException;
 
 import io.qase.client.v1.models.BaseResponse;
 import io.qase.client.v1.models.IdResponse;
+import io.qase.client.v1.models.RunCompleteResponse;
 import io.qase.client.v1.models.RunCreate;
 import io.qase.client.v1.models.RunExternalIssues;
 import io.qase.client.v1.models.RunListResponse;
@@ -164,10 +165,10 @@ public class RunsApi {
 
     /**
      * Complete a specific run
-     * This method allows to complete a specific run. 
+     * This method allows to complete a specific run.  &#x60;result.completion&#x60; is &#x60;pending_complete&#x60; while bulk results for the run are still in the queue: the run completes after the last of them. Otherwise it is the status of the finished run (&#x60;passed&#x60;, &#x60;failed&#x60;, &#x60;aborted&#x60;), the same value as &#x60;status_text&#x60; of the run. 
      * @param code Code of project, where to search entities. (required)
      * @param id Identifier. (required)
-     * @return BaseResponse
+     * @return RunCompleteResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -182,17 +183,17 @@ public class RunsApi {
         <tr><td> 429 </td><td> Too Many Requests. </td><td>  -  </td></tr>
      </table>
      */
-    public BaseResponse completeRun(@javax.annotation.Nonnull String code, @javax.annotation.Nonnull Integer id) throws ApiException {
-        ApiResponse<BaseResponse> localVarResp = completeRunWithHttpInfo(code, id);
+    public RunCompleteResponse completeRun(@javax.annotation.Nonnull String code, @javax.annotation.Nonnull Integer id) throws ApiException {
+        ApiResponse<RunCompleteResponse> localVarResp = completeRunWithHttpInfo(code, id);
         return localVarResp.getData();
     }
 
     /**
      * Complete a specific run
-     * This method allows to complete a specific run. 
+     * This method allows to complete a specific run.  &#x60;result.completion&#x60; is &#x60;pending_complete&#x60; while bulk results for the run are still in the queue: the run completes after the last of them. Otherwise it is the status of the finished run (&#x60;passed&#x60;, &#x60;failed&#x60;, &#x60;aborted&#x60;), the same value as &#x60;status_text&#x60; of the run. 
      * @param code Code of project, where to search entities. (required)
      * @param id Identifier. (required)
-     * @return ApiResponse&lt;BaseResponse&gt;
+     * @return ApiResponse&lt;RunCompleteResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -207,15 +208,15 @@ public class RunsApi {
         <tr><td> 429 </td><td> Too Many Requests. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<BaseResponse> completeRunWithHttpInfo(@javax.annotation.Nonnull String code, @javax.annotation.Nonnull Integer id) throws ApiException {
+    public ApiResponse<RunCompleteResponse> completeRunWithHttpInfo(@javax.annotation.Nonnull String code, @javax.annotation.Nonnull Integer id) throws ApiException {
         okhttp3.Call localVarCall = completeRunValidateBeforeCall(code, id, null);
-        Type localVarReturnType = new TypeToken<BaseResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<RunCompleteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Complete a specific run (asynchronously)
-     * This method allows to complete a specific run. 
+     * This method allows to complete a specific run.  &#x60;result.completion&#x60; is &#x60;pending_complete&#x60; while bulk results for the run are still in the queue: the run completes after the last of them. Otherwise it is the status of the finished run (&#x60;passed&#x60;, &#x60;failed&#x60;, &#x60;aborted&#x60;), the same value as &#x60;status_text&#x60; of the run. 
      * @param code Code of project, where to search entities. (required)
      * @param id Identifier. (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -234,10 +235,10 @@ public class RunsApi {
         <tr><td> 429 </td><td> Too Many Requests. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call completeRunAsync(@javax.annotation.Nonnull String code, @javax.annotation.Nonnull Integer id, final ApiCallback<BaseResponse> _callback) throws ApiException {
+    public okhttp3.Call completeRunAsync(@javax.annotation.Nonnull String code, @javax.annotation.Nonnull Integer id, final ApiCallback<RunCompleteResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = completeRunValidateBeforeCall(code, id, _callback);
-        Type localVarReturnType = new TypeToken<BaseResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<RunCompleteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

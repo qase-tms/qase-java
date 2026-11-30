@@ -1,3 +1,9 @@
+# qase-java 4.1.67
+
+## What's new
+
+- Updated API clients to the latest specification. The v1 `completeRun` now returns `RunCompleteResponse` with `result.completion`, and the duplicate `UuidResponse1` model is removed: `updateSharedParameter`/`deleteSharedParameter` return `UuidResponse`.
+
 # qase-java 4.1.66
 
 ## What's new

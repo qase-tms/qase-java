@@ -51,7 +51,7 @@ import com.google.gson.JsonParseException;
 
 import io.qase.client.v1.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class QqlTestCaseParams extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(QqlTestCaseParams.class.getName());
 
@@ -169,7 +169,7 @@ public class QqlTestCaseParams extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the anyOf child schema, check
      * the instance parameter is valid against the anyOf child schemas:
-     * List<Object>, Object
+     * List&lt;Object&gt;, Object
      *
      * It could be an instance of the 'anyOf' schemas.
      */
@@ -193,9 +193,9 @@ public class QqlTestCaseParams extends AbstractOpenApiSchema {
 
     /**
      * Get the actual instance, which can be the following:
-     * List<Object>, Object
+     * List&lt;Object&gt;, Object
      *
-     * @return The actual instance (List<Object>, Object)
+     * @return The actual instance (List&lt;Object&gt;, Object)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -204,11 +204,11 @@ public class QqlTestCaseParams extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `List<Object>`. If the actual instance is not `List<Object>`,
+     * Get the actual instance of `List&lt;Object&gt;`. If the actual instance is not `List&lt;Object&gt;`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `List<Object>`
-     * @throws ClassCastException if the instance is not `List<Object>`
+     * @return The actual instance of `List&lt;Object&gt;`
+     * @throws ClassCastException if the instance is not `List&lt;Object&gt;`
      */
     public List<Object> getListObject() throws ClassCastException {
         return (List<Object>)super.getActualInstance();

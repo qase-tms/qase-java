@@ -63,7 +63,7 @@ import com.google.gson.JsonParseException;
 
 import io.qase.client.v1.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class TestCaseParameterCreate extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(TestCaseParameterCreate.class.getName());
 
@@ -235,6 +235,7 @@ public class TestCaseParameterCreate extends AbstractOpenApiSchema {
      * @return The actual instance of `ParameterShared`
      * @throws ClassCastException if the instance is not `ParameterShared`
      */
+    @SuppressWarnings("unchecked")
     public ParameterShared getParameterShared() throws ClassCastException {
         return (ParameterShared)super.getActualInstance();
     }
@@ -246,6 +247,7 @@ public class TestCaseParameterCreate extends AbstractOpenApiSchema {
      * @return The actual instance of `ParameterSingle`
      * @throws ClassCastException if the instance is not `ParameterSingle`
      */
+    @SuppressWarnings("unchecked")
     public ParameterSingle getParameterSingle() throws ClassCastException {
         return (ParameterSingle)super.getActualInstance();
     }
@@ -257,6 +259,7 @@ public class TestCaseParameterCreate extends AbstractOpenApiSchema {
      * @return The actual instance of `ParameterGroup`
      * @throws ClassCastException if the instance is not `ParameterGroup`
      */
+    @SuppressWarnings("unchecked")
     public ParameterGroup getParameterGroup() throws ClassCastException {
         return (ParameterGroup)super.getActualInstance();
     }

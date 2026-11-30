@@ -19,7 +19,6 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import io.qase.client.v1.models.UuidResponseAllOfResult;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -30,6 +29,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -47,58 +47,90 @@ import java.util.Set;
 import io.qase.client.v1.JSON;
 
 /**
- * UuidResponse1
+ * RunCompleteResponseAllOfResult
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
-public class UuidResponse1 {
-  public static final String SERIALIZED_NAME_STATUS = "status";
-  @SerializedName(SERIALIZED_NAME_STATUS)
-  @javax.annotation.Nullable
-  private Boolean status;
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+public class RunCompleteResponseAllOfResult {
+  /**
+   * Gets or Sets completion
+   */
+  @JsonAdapter(CompletionEnum.Adapter.class)
+  public enum CompletionEnum {
+    PENDING_COMPLETE("pending_complete"),
+    
+    PASSED("passed"),
+    
+    FAILED("failed"),
+    
+    ABORTED("aborted");
 
-  public static final String SERIALIZED_NAME_RESULT = "result";
-  @SerializedName(SERIALIZED_NAME_RESULT)
-  @javax.annotation.Nullable
-  private UuidResponseAllOfResult result;
+    private String value;
 
-  public UuidResponse1() {
+    CompletionEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static CompletionEnum fromValue(String value) {
+      for (CompletionEnum b : CompletionEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<CompletionEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CompletionEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public CompletionEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return CompletionEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CompletionEnum.fromValue(value);
+    }
   }
 
-  public UuidResponse1 status(@javax.annotation.Nullable Boolean status) {
-    this.status = status;
+  public static final String SERIALIZED_NAME_COMPLETION = "completion";
+  @SerializedName(SERIALIZED_NAME_COMPLETION)
+  @javax.annotation.Nullable
+  private CompletionEnum completion;
+
+  public RunCompleteResponseAllOfResult() {
+  }
+
+  public RunCompleteResponseAllOfResult completion(@javax.annotation.Nullable CompletionEnum completion) {
+    this.completion = completion;
     return this;
   }
 
   /**
-   * Get status
-   * @return status
+   * Get completion
+   * @return completion
    */
   @javax.annotation.Nullable
-  public Boolean getStatus() {
-    return status;
+  public CompletionEnum getCompletion() {
+    return completion;
   }
 
-  public void setStatus(@javax.annotation.Nullable Boolean status) {
-    this.status = status;
-  }
-
-
-  public UuidResponse1 result(@javax.annotation.Nullable UuidResponseAllOfResult result) {
-    this.result = result;
-    return this;
-  }
-
-  /**
-   * Get result
-   * @return result
-   */
-  @javax.annotation.Nullable
-  public UuidResponseAllOfResult getResult() {
-    return result;
-  }
-
-  public void setResult(@javax.annotation.Nullable UuidResponseAllOfResult result) {
-    this.result = result;
+  public void setCompletion(@javax.annotation.Nullable CompletionEnum completion) {
+    this.completion = completion;
   }
 
   /**
@@ -114,9 +146,9 @@ public class UuidResponse1 {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the UuidResponse1 instance itself
+   * @return the RunCompleteResponseAllOfResult instance itself
    */
-  public UuidResponse1 putAdditionalProperty(String key, Object value) {
+  public RunCompleteResponseAllOfResult putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -155,23 +187,21 @@ public class UuidResponse1 {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    UuidResponse1 uuidResponse1 = (UuidResponse1) o;
-    return Objects.equals(this.status, uuidResponse1.status) &&
-        Objects.equals(this.result, uuidResponse1.result)&&
-        Objects.equals(this.additionalProperties, uuidResponse1.additionalProperties);
+    RunCompleteResponseAllOfResult runCompleteResponseAllOfResult = (RunCompleteResponseAllOfResult) o;
+    return Objects.equals(this.completion, runCompleteResponseAllOfResult.completion)&&
+        Objects.equals(this.additionalProperties, runCompleteResponseAllOfResult.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, result, additionalProperties);
+    return Objects.hash(completion, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class UuidResponse1 {\n");
-    sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    result: ").append(toIndentedString(result)).append("\n");
+    sb.append("class RunCompleteResponseAllOfResult {\n");
+    sb.append("    completion: ").append(toIndentedString(completion)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -182,10 +212,7 @@ public class UuidResponse1 {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -194,7 +221,7 @@ public class UuidResponse1 {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("status", "result"));
+    openapiFields = new HashSet<String>(Arrays.asList("completion"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -204,18 +231,21 @@ public class UuidResponse1 {
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to UuidResponse1
+   * @throws IOException if the JSON Element is invalid with respect to RunCompleteResponseAllOfResult
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!UuidResponse1.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in UuidResponse1 is not found in the empty JSON string", UuidResponse1.openapiRequiredFields.toString()));
+        if (!RunCompleteResponseAllOfResult.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in RunCompleteResponseAllOfResult is not found in the empty JSON string", RunCompleteResponseAllOfResult.openapiRequiredFields.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `result`
-      if (jsonObj.get("result") != null && !jsonObj.get("result").isJsonNull()) {
-        UuidResponseAllOfResult.validateJsonElement(jsonObj.get("result"));
+      if ((jsonObj.get("completion") != null && !jsonObj.get("completion").isJsonNull()) && !jsonObj.get("completion").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `completion` to be a primitive type in the JSON string but got `%s`", jsonObj.get("completion").toString()));
+      }
+      // validate the optional field `completion`
+      if (jsonObj.get("completion") != null && !jsonObj.get("completion").isJsonNull()) {
+        CompletionEnum.validateJsonElement(jsonObj.get("completion"));
       }
   }
 
@@ -223,16 +253,16 @@ public class UuidResponse1 {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!UuidResponse1.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'UuidResponse1' and its subtypes
+       if (!RunCompleteResponseAllOfResult.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'RunCompleteResponseAllOfResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<UuidResponse1> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(UuidResponse1.class));
+       final TypeAdapter<RunCompleteResponseAllOfResult> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(RunCompleteResponseAllOfResult.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<UuidResponse1>() {
+       return (TypeAdapter<T>) new TypeAdapter<RunCompleteResponseAllOfResult>() {
            @Override
-           public void write(JsonWriter out, UuidResponse1 value) throws IOException {
+           public void write(JsonWriter out, RunCompleteResponseAllOfResult value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              obj.remove("additionalProperties");
              // serialize additional properties
@@ -248,7 +278,9 @@ public class UuidResponse1 {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());
@@ -260,12 +292,12 @@ public class UuidResponse1 {
            }
 
            @Override
-           public UuidResponse1 read(JsonReader in) throws IOException {
+           public RunCompleteResponseAllOfResult read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             UuidResponse1 instance = thisAdapter.fromJsonTree(jsonObj);
+             RunCompleteResponseAllOfResult instance = thisAdapter.fromJsonTree(jsonObj);
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
                  if (entry.getValue().isJsonPrimitive()) { // primitive type
@@ -292,18 +324,18 @@ public class UuidResponse1 {
   }
 
   /**
-   * Create an instance of UuidResponse1 given an JSON string
+   * Create an instance of RunCompleteResponseAllOfResult given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of UuidResponse1
-   * @throws IOException if the JSON string is invalid with respect to UuidResponse1
+   * @return An instance of RunCompleteResponseAllOfResult
+   * @throws IOException if the JSON string is invalid with respect to RunCompleteResponseAllOfResult
    */
-  public static UuidResponse1 fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, UuidResponse1.class);
+  public static RunCompleteResponseAllOfResult fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, RunCompleteResponseAllOfResult.class);
   }
 
   /**
-   * Convert an instance of UuidResponse1 to an JSON string
+   * Convert an instance of RunCompleteResponseAllOfResult to an JSON string
    *
    * @return JSON string
    */
