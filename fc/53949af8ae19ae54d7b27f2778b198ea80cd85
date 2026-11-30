@@ -1,0 +1,517 @@
+changelog.md
+  s_69e611107e341c::t_c7d0134fa18902 1-6
+pom.xml
+  s_4e036c75b3a542::t_2223902ba5860f 10
+qase-api-client/docs/ResultListResponseAllOfResult.md
+  s_69e611107e341c::t_2b35a8aed8c67b 10-12
+qase-api-client/docs/RunCompleteResponse.md
+  s_69e611107e341c::t_402a13f0e35657 3,11
+qase-api-client/docs/RunCompleteResponseAllOfResult.md
+  s_69e611107e341c::t_4a633ce51c1ed3 1-24
+qase-api-client/docs/RunsApi.md
+  s_69e611107e341c::t_a855a0bf753ab1 19,23,50,72
+qase-api-client/docs/SharedParametersApi.md
+  s_69e611107e341c::t_cca77f72109c13 89,119,140,315,344,366
+qase-api-client/pom.xml
+  s_4e036c75b3a542::t_cc01fb2f771d32 8
+qase-api-client/src/main/java/io/qase/client/v1/ApiException.java
+  s_69e611107e341c::t_f51692dfd7d2bc 24
+qase-api-client/src/main/java/io/qase/client/v1/Configuration.java
+  s_69e611107e341c::t_4169f7312dd3da 20
+qase-api-client/src/main/java/io/qase/client/v1/JSON.java
+  s_69e611107e341c::t_f77f8608d5adc6 39,42,61,101,217-218,491-539,548-551
+qase-api-client/src/main/java/io/qase/client/v1/Pair.java
+  s_69e611107e341c::t_c9dd5cc390046f 16
+qase-api-client/src/main/java/io/qase/client/v1/ServerConfiguration.java
+  s_69e611107e341c::t_9d3379f1b8b025 21
+qase-api-client/src/main/java/io/qase/client/v1/ServerVariable.java
+  s_69e611107e341c::t_c06c20c7a3bfff 21
+qase-api-client/src/main/java/io/qase/client/v1/StringUtil.java
+  s_69e611107e341c::t_2035498de3710c 19
+qase-api-client/src/main/java/io/qase/client/v1/api/RunsApi.java
+  s_69e611107e341c::t_48b64c3b5f5d14 32,168,171,186-187,193,196,211,213,219,238,241
+qase-api-client/src/main/java/io/qase/client/v1/api/SharedParametersApi.java
+  s_69e611107e341c::t_782735e214b12a 309,323-324,332,346,348,371,374,788,802-803,812,826,828,852,855
+qase-api-client/src/main/java/io/qase/client/v1/auth/ApiKeyAuth.java
+  s_69e611107e341c::t_98920f522f27e5 23
+qase-api-client/src/main/java/io/qase/client/v1/auth/Authentication.java
+  s_69e611107e341c::t_6f3a8be55a2a31 23
+qase-api-client/src/main/java/io/qase/client/v1/auth/HttpBearerAuth.java
+  s_69e611107e341c::t_9592610614cb42 25
+qase-api-client/src/main/java/io/qase/client/v1/models/AbstractOpenApiSchema.java
+  s_69e611107e341c::t_6f82e87ede6eb1 24,107
+qase-api-client/src/main/java/io/qase/client/v1/models/Attachment.java
+  s_69e611107e341c::t_95f42355c9c541 33,53,238,306-308
+qase-api-client/src/main/java/io/qase/client/v1/models/AttachmentGet.java
+  s_69e611107e341c::t_c31b66ff4d7b84 33,53,316,393-395
+qase-api-client/src/main/java/io/qase/client/v1/models/AttachmentHash.java
+  s_69e611107e341c::t_cbf6a3aff7523d 33,53,264,335-337
+qase-api-client/src/main/java/io/qase/client/v1/models/AttachmentListResponse.java
+  s_69e611107e341c::t_0c795114d16e3e 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/AttachmentListResponseAllOfResult.java
+  s_69e611107e341c::t_f71aa2fe017d79 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/AttachmentResponse.java
+  s_69e611107e341c::t_88969080ad641b 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/AttachmentUploadsResponse.java
+  s_69e611107e341c::t_ea44880c36d53e 35,55,196,269-271
+qase-api-client/src/main/java/io/qase/client/v1/models/Attachmentupload.java
+  s_69e611107e341c::t_1d16a65ea263ef 32,52,289,366-368
+qase-api-client/src/main/java/io/qase/client/v1/models/Author.java
+  s_69e611107e341c::t_52a0c2e89ad57b 33,53,347,418-420
+qase-api-client/src/main/java/io/qase/client/v1/models/AuthorListResponse.java
+  s_69e611107e341c::t_6df99bd7d2291d 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/AuthorListResponseAllOfResult.java
+  s_69e611107e341c::t_01b8b709d3c840 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/AuthorResponse.java
+  s_69e611107e341c::t_41618764591190 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/BaseResponse.java
+  s_69e611107e341c::t_189150b5cbe0fe 32,52,159,218-220
+qase-api-client/src/main/java/io/qase/client/v1/models/Bulk200Response.java
+  s_69e611107e341c::t_14f14a077ddc24 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/Bulk200ResponseAllOfResult.java
+  s_69e611107e341c::t_d54e5fea0a875f 34,54,169,232-234
+qase-api-client/src/main/java/io/qase/client/v1/models/ConfigurationCreate.java
+  s_69e611107e341c::t_42484aa046de2b 32,52,185,254-256
+qase-api-client/src/main/java/io/qase/client/v1/models/ConfigurationGroup.java
+  s_69e611107e341c::t_91327735099a61 35,55,222,298-300
+qase-api-client/src/main/java/io/qase/client/v1/models/ConfigurationGroupCreate.java
+  s_69e611107e341c::t_162e3907192d69 32,52,159,228-230
+qase-api-client/src/main/java/io/qase/client/v1/models/ConfigurationListResponse.java
+  s_69e611107e341c::t_c6f34e556a0e22 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/ConfigurationListResponseAllOfResult.java
+  s_69e611107e341c::t_e61c25c04d017f 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomField.java
+  s_69e611107e341c::t_b958ab1b0b78d5 36,56,582,669-671
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomFieldCreate.java
+  s_69e611107e341c::t_ad4c0c1efb0f0a 36,56,454,547-549
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomFieldCreateValueInner.java
+  s_69e611107e341c::t_78199b3b1dcdba 32,52,185,247-249
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomFieldListResponse.java
+  s_69e611107e341c::t_543a493ee8bfe6 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomFieldResponse.java
+  s_69e611107e341c::t_e24e6b127d2da2 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomFieldUpdate.java
+  s_69e611107e341c::t_a3780ff5d5f046 38,58,434,527-529
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomFieldValue.java
+  s_69e611107e341c::t_1969d3d40008b8 32,52,185,247-249
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomFieldsResponse.java
+  s_69e611107e341c::t_ccf3a1b57a69a9 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomFieldsResponseAllOfResult.java
+  s_69e611107e341c::t_5860e2d4d143b1 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/Defect.java
+  s_69e611107e341c::t_86df2e004e55b5 39,59,700,830-832
+qase-api-client/src/main/java/io/qase/client/v1/models/DefectCreate.java
+  s_69e611107e341c::t_1497c77a0f1388 37,57,355,435-437
+qase-api-client/src/main/java/io/qase/client/v1/models/DefectListResponse.java
+  s_69e611107e341c::t_56418f8489514b 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/DefectListResponseAllOfResult.java
+  s_69e611107e341c::t_c034ced622afc0 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/DefectQuery.java
+  s_69e611107e341c::t_6f682729e079cd 39,59,596,719-721
+qase-api-client/src/main/java/io/qase/client/v1/models/DefectResponse.java
+  s_69e611107e341c::t_15805915d1b012 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/DefectStatus.java
+  s_69e611107e341c::t_3496f6a6b6b0d8 32,52,213,284-286
+qase-api-client/src/main/java/io/qase/client/v1/models/DefectUpdate.java
+  s_69e611107e341c::t_80116a54cc68f4 37,57,355,428-430
+qase-api-client/src/main/java/io/qase/client/v1/models/Environment.java
+  s_69e611107e341c::t_855d2e310e82fc 33,53,275,346-348
+qase-api-client/src/main/java/io/qase/client/v1/models/EnvironmentCreate.java
+  s_69e611107e341c::t_a73f6da2671fa1 32,52,237,315-317
+qase-api-client/src/main/java/io/qase/client/v1/models/EnvironmentListResponse.java
+  s_69e611107e341c::t_3325c65c4cf7c2 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/EnvironmentListResponseAllOfResult.java
+  s_69e611107e341c::t_7db285858b57ce 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/EnvironmentResponse.java
+  s_69e611107e341c::t_83b40500e967ba 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/EnvironmentUpdate.java
+  s_69e611107e341c::t_7c2d81c7f6be44 32,52,237,308-310
+qase-api-client/src/main/java/io/qase/client/v1/models/ExternalIssue.java
+  s_69e611107e341c::t_c1986ef2554ce5 35,55,196,272-274
+qase-api-client/src/main/java/io/qase/client/v1/models/ExternalIssueIssuesInner.java
+  s_69e611107e341c::t_030b40b7f891de 32,52,185,250-252
+qase-api-client/src/main/java/io/qase/client/v1/models/HashResponse.java
+  s_69e611107e341c::t_5b439ff92a5130 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/HashResponseAllOfResult.java
+  s_69e611107e341c::t_7130faabc12147 32,52,159,221-223
+qase-api-client/src/main/java/io/qase/client/v1/models/IdResponse.java
+  s_69e611107e341c::t_a6f5b276221824 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/IdResponseAllOfResult.java
+  s_69e611107e341c::t_beab6dc2c2bbb5 32,52,159,218-220
+qase-api-client/src/main/java/io/qase/client/v1/models/Milestone.java
+  s_69e611107e341c::t_e09c428182a800 34,54,442,520-522
+qase-api-client/src/main/java/io/qase/client/v1/models/MilestoneCreate.java
+  s_69e611107e341c::t_34fda28b15e4f8 32,52,289,368-370
+qase-api-client/src/main/java/io/qase/client/v1/models/MilestoneListResponse.java
+  s_69e611107e341c::t_8eedce90ef0129 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/MilestoneListResponseAllOfResult.java
+  s_69e611107e341c::t_4bfd090e9f1bd4 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/MilestoneResponse.java
+  s_69e611107e341c::t_da71103420e8cc 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/MilestoneUpdate.java
+  s_69e611107e341c::t_c3a95bf79756e9 32,52,263,335-337
+qase-api-client/src/main/java/io/qase/client/v1/models/ModelConfiguration.java
+  s_69e611107e341c::t_f505074c578cdb 32,52,185,247-249
+qase-api-client/src/main/java/io/qase/client/v1/models/ParameterGroup.java
+  s_69e611107e341c::t_e35cb2d35b433b 35,55,170,246-248
+qase-api-client/src/main/java/io/qase/client/v1/models/ParameterShared.java
+  s_69e611107e341c::t_03b9f543af9418 33,53,160,229-231
+qase-api-client/src/main/java/io/qase/client/v1/models/ParameterSingle.java
+  s_69e611107e341c::t_94c900e435ff0e 34,54,195,270-272
+qase-api-client/src/main/java/io/qase/client/v1/models/Plan.java
+  s_69e611107e341c::t_824c42dc43475e 34,54,364,435-437
+qase-api-client/src/main/java/io/qase/client/v1/models/PlanCreate.java
+  s_69e611107e341c::t_918e2ace9e14d6 35,55,233,311-313
+qase-api-client/src/main/java/io/qase/client/v1/models/PlanDetailed.java
+  s_69e611107e341c::t_e7a4f77a476800 38,58,428,513-515
+qase-api-client/src/main/java/io/qase/client/v1/models/PlanDetailedAllOfCases.java
+  s_69e611107e341c::t_46e69104462067 33,53,197,256-258
+qase-api-client/src/main/java/io/qase/client/v1/models/PlanListResponse.java
+  s_69e611107e341c::t_2d53331f103965 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/PlanListResponseAllOfResult.java
+  s_69e611107e341c::t_13a26b8b286ad7 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/PlanQuery.java
+  s_69e611107e341c::t_c5d80c8f9bb47e 34,54,328,400-402
+qase-api-client/src/main/java/io/qase/client/v1/models/PlanResponse.java
+  s_69e611107e341c::t_94c1c8a88306df 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/PlanUpdate.java
+  s_69e611107e341c::t_125d42891d3e85 35,55,233,302-304
+qase-api-client/src/main/java/io/qase/client/v1/models/Project.java
+  s_69e611107e341c::t_dffac0a24abd81 33,53,212,281-283
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectAccess.java
+  s_69e611107e341c::t_c351d1272705f9 32,52,159,218-220
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectCodeResponse.java
+  s_69e611107e341c::t_b924599878e662 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectCodeResponseAllOfResult.java
+  s_69e611107e341c::t_85e2ba556d7f78 32,52,159,221-223
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectCounts.java
+  s_69e611107e341c::t_fc3f924b169a28 34,54,265,332-334
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectCountsDefects.java
+  s_69e611107e341c::t_cabee5192d8639 32,52,185,244-246
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectCountsRuns.java
+  s_69e611107e341c::t_32308ec3e783ff 32,52,185,244-246
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectCreate.java
+  s_69e611107e341c::t_29970b0fd4331f 34,54,353,438-440
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectListResponse.java
+  s_69e611107e341c::t_2b4b0ad862ca56 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectListResponseAllOfResult.java
+  s_69e611107e341c::t_15b845966208a8 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/ProjectResponse.java
+  s_69e611107e341c::t_90f8df2ff230de 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/QqlDefect.java
+  s_69e611107e341c::t_332d9d92b4eaf4 39,59,596,719-721
+qase-api-client/src/main/java/io/qase/client/v1/models/QqlPlan.java
+  s_69e611107e341c::t_1eaab5eb113439 34,54,328,400-402
+qase-api-client/src/main/java/io/qase/client/v1/models/QqlTestCase.java
+  s_69e611107e341c::t_2215e6ec6ceecf 41,61,970,1115-1117
+qase-api-client/src/main/java/io/qase/client/v1/models/QqlTestCaseParams.java
+  s_69e611107e341c::t_97f694ea3d6a50 54,172,196,198,207,210-211
+qase-api-client/src/main/java/io/qase/client/v1/models/Requirement.java
+  s_69e611107e341c::t_df9a580dd07ad9 34,54,524,603-605
+qase-api-client/src/main/java/io/qase/client/v1/models/RequirementQuery.java
+  s_69e611107e341c::t_6d522d818d36a2 34,54,524,610-612
+qase-api-client/src/main/java/io/qase/client/v1/models/Response.java
+  s_69e611107e341c::t_3a50ca0a648d0d 32,52,159,218-220
+qase-api-client/src/main/java/io/qase/client/v1/models/Result.java
+  s_69e611107e341c::t_dd10831bdaca5c 38,58,478,580-582
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultCreate.java
+  s_69e611107e341c::t_9fa51fbbf87ad4 39,59,552,653-655
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultCreateBulk.java
+  s_69e611107e341c::t_be6b45d3cd70d9 35,55,170,246-248
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultCreateCase.java
+  s_69e611107e341c::t_5ab7e636f658b7 33,53,353,436-438
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultCreateResponse.java
+  s_69e611107e341c::t_42f223d6fc9774 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultCreateResponseAllOfResult.java
+  s_69e611107e341c::t_8fcf72cb78c00a 32,52,185,247-249
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultListResponse.java
+  s_69e611107e341c::t_2f32ed89f159bc 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultListResponseAllOfResult.java
+  s_69e611107e341c::t_b865ad2711c27e 35,55,86,105,124,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultQuery.java
+  s_69e611107e341c::t_74e5f87ee99f4b 38,58,478,587-589
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultResponse.java
+  s_69e611107e341c::t_624ec0a3c04f43 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/ResultUpdate.java
+  s_69e611107e341c::t_43f29f108d1836 36,56,406,496-498
+qase-api-client/src/main/java/io/qase/client/v1/models/Review.java
+  s_69e611107e341c::t_f5d9442b9c082b 38,58,498,591-593
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewBulk.java
+  s_69e611107e341c::t_7afb41277fd59d 35,55,170,246-248
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewBulkResponse.java
+  s_69e611107e341c::t_8958abbe98a7ab 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewBulkResponseAllOfResult.java
+  s_69e611107e341c::t_1475a0bfd23bc4 35,55,170,243-245
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewBulkResponseAllOfResultItems.java
+  s_69e611107e341c::t_393543de1bb326 33,53,223,285-287
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewCaseData.java
+  s_69e611107e341c::t_1182fed9cca364 39,59,815,929-931
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewCreate.java
+  s_69e611107e341c::t_c1c5e7dae4f390 37,57,235,307-309
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewDetailed.java
+  s_69e611107e341c::t_0d88021d142c32 38,58,524,617-619
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewListResponse.java
+  s_69e611107e341c::t_11f7ed4abe04c1 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewListResponseAllOfResult.java
+  s_69e611107e341c::t_7da9e06db01b57 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewProposedCase.java
+  s_69e611107e341c::t_f5137403b83e2d 38,58,814,942-944
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewProposedStep.java
+  s_69e611107e341c::t_ea165e602ceed0 34,54,333,415-417
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewResponse.java
+  s_69e611107e341c::t_fc5ae92b2addd6 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewReviewersInner.java
+  s_69e611107e341c::t_4debc916402913 34,54,252,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewStepData.java
+  s_69e611107e341c::t_7899c60d7d7518 34,54,333,415-417
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewUpdate.java
+  s_69e611107e341c::t_e05814afbec17b 36,56,197,264-266
+qase-api-client/src/main/java/io/qase/client/v1/models/Run.java
+  s_69e611107e341c::t_0eeb933b1e07ff 42,62,706,826-828
+qase-api-client/src/main/java/io/qase/client/v1/models/RunCompleteResponse.java
+  s_69e611107e341c::t_61525f5ec237aa 22,33,51,53-54,63,65,68,87,97,101,118,120,159-162,173,186,205,209-210,216,224-225,228-229,231,233,249-251,263,268,295,298-299,301-302,306
+qase-api-client/src/main/java/io/qase/client/v1/models/RunCompleteResponseAllOfResult.java
+  s_69e611107e341c::t_75beea92483c3e 1-346
+qase-api-client/src/main/java/io/qase/client/v1/models/RunCreate.java
+  s_69e611107e341c::t_1d31ec499144b1 37,57,616,713-715
+qase-api-client/src/main/java/io/qase/client/v1/models/RunCreateCloudRunConfig.java
+  s_69e611107e341c::t_4955b266404254 32,52,213,279-281
+qase-api-client/src/main/java/io/qase/client/v1/models/RunEnvironment.java
+  s_69e611107e341c::t_d2b8288ec18eb2 32,52,237,308-310
+qase-api-client/src/main/java/io/qase/client/v1/models/RunExternalIssue.java
+  s_69e611107e341c::t_a2b23af8e14b8f 33,53,212,280-282
+qase-api-client/src/main/java/io/qase/client/v1/models/RunExternalIssues.java
+  s_69e611107e341c::t_1de96db04b8dac 35,55,248,329-331
+qase-api-client/src/main/java/io/qase/client/v1/models/RunExternalIssuesLinksInner.java
+  s_69e611107e341c::t_990f626c1fc6f4 33,53,197,266-268
+qase-api-client/src/main/java/io/qase/client/v1/models/RunListResponse.java
+  s_69e611107e341c::t_567b0b5af0e20b 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/RunListResponseAllOfResult.java
+  s_69e611107e341c::t_6549af7016f347 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/RunMilestone.java
+  s_69e611107e341c::t_c8194f1b1a92a5 32,52,185,250-252
+qase-api-client/src/main/java/io/qase/client/v1/models/RunPublic.java
+  s_69e611107e341c::t_4fdf6e9311b361 32,52,159,225-227
+qase-api-client/src/main/java/io/qase/client/v1/models/RunPublicResponse.java
+  s_69e611107e341c::t_be05a72417f28e 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/RunPublicResponseAllOfResult.java
+  s_69e611107e341c::t_359b21886db1f1 33,53,160,222-224
+qase-api-client/src/main/java/io/qase/client/v1/models/RunQuery.java
+  s_69e611107e341c::t_8f46c503173fea 41,61,645,764-766
+qase-api-client/src/main/java/io/qase/client/v1/models/RunResponse.java
+  s_69e611107e341c::t_47e48ebfc07ad9 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/RunStats.java
+  s_69e611107e341c::t_546bbeb0c57394 34,54,443,502-504
+qase-api-client/src/main/java/io/qase/client/v1/models/Runupdate.java
+  s_69e611107e341c::t_8db5db1134d72b 37,57,383,459-461
+qase-api-client/src/main/java/io/qase/client/v1/models/SearchResponse.java
+  s_69e611107e341c::t_8d02434f333631 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/SearchResponseAllOfResult.java
+  s_69e611107e341c::t_f62ff7c70892e7 35,55,196,272-274
+qase-api-client/src/main/java/io/qase/client/v1/models/SearchResponseAllOfResultEntities.java
+  s_69e611107e341c::t_8f71d51046bd27 78,325,337,349,361,373,385
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedParameter.java
+  s_69e611107e341c::t_af6f9d94a97876 36,56,353,438-440
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedParameterCreate.java
+  s_69e611107e341c::t_64dc82b81645f0 35,55,326,406-408
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedParameterListResponse.java
+  s_69e611107e341c::t_0af749850f73d2 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedParameterListResponseAllOfResult.java
+  s_69e611107e341c::t_f96e4521bd53cf 35,55,196,272-274
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedParameterResponse.java
+  s_69e611107e341c::t_c7c05e83dffc02 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedParameterUpdate.java
+  s_69e611107e341c::t_2b068a04cca4d8 35,55,248,318-320
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedStep.java
+  s_69e611107e341c::t_f7462b8628761a 36,56,475,573-575
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedStepContent.java
+  s_69e611107e341c::t_030adf9a40e212 35,55,313,402-404
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedStepContentCreate.java
+  s_69e611107e341c::t_eab86d204bd694 34,54,307,393-395
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedStepCreate.java
+  s_69e611107e341c::t_a6963671ce8a95 35,55,289,381-383
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedStepListResponse.java
+  s_69e611107e341c::t_45dc0504623144 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedStepListResponseAllOfResult.java
+  s_69e611107e341c::t_5b86a0ee3cdc74 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedStepResponse.java
+  s_69e611107e341c::t_64ad8d6df77f02 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedStepUpdate.java
+  s_69e611107e341c::t_a0f55159d5bf71 35,55,289,381-383
+qase-api-client/src/main/java/io/qase/client/v1/models/Suite.java
+  s_69e611107e341c::t_90eee71ec8dc33 34,54,442,516-518
+qase-api-client/src/main/java/io/qase/client/v1/models/SuiteCreate.java
+  s_69e611107e341c::t_78886d6949bbbd 33,53,249,324-326
+qase-api-client/src/main/java/io/qase/client/v1/models/SuiteDelete.java
+  s_69e611107e341c::t_0f1394922b0d59 32,52,159,218-220
+qase-api-client/src/main/java/io/qase/client/v1/models/SuiteListResponse.java
+  s_69e611107e341c::t_56bf834f7f8819 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/SuiteListResponseAllOfResult.java
+  s_69e611107e341c::t_ba91f011371122 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/SuiteResponse.java
+  s_69e611107e341c::t_1268794e707f81 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/SuiteUpdate.java
+  s_69e611107e341c::t_9a8f6eab74a73b 33,53,249,317-319
+qase-api-client/src/main/java/io/qase/client/v1/models/SystemField.java
+  s_69e611107e341c::t_eb98fe6eebcf3a 36,56,338,420-422
+qase-api-client/src/main/java/io/qase/client/v1/models/SystemFieldListResponse.java
+  s_69e611107e341c::t_d4f5a95dbec53f 35,55,196,269-271
+qase-api-client/src/main/java/io/qase/client/v1/models/SystemFieldOption.java
+  s_69e611107e341c::t_445077d5d14716 33,53,327,398-400
+qase-api-client/src/main/java/io/qase/client/v1/models/TagValue.java
+  s_69e611107e341c::t_096329c4d956ec 32,52,185,247-249
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCase.java
+  s_69e611107e341c::t_ae2e24b6457869 43,63,1143,1318-1320
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseCreate.java
+  s_69e611107e341c::t_136e7fa921a6e0 39,59,911,1038-1040
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseExternalIssues.java
+  s_69e611107e341c::t_ac5392cc7fd3d9 35,55,248,329-331
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseExternalIssuesLinksInner.java
+  s_69e611107e341c::t_73cc5cf30994ab 34,54,195,267-269
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseListResponse.java
+  s_69e611107e341c::t_e6c73d589a3145 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseListResponseAllOfResult.java
+  s_69e611107e341c::t_917be6727f7e60 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseParameter.java
+  s_69e611107e341c::t_4117578c21d7b6 67,214,226
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseParameterBase.java
+  s_69e611107e341c::t_40abc87fb01122 34,54,198,270-272
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseParameterCreate.java
+  s_69e611107e341c::t_0753cb9a69bf5c 66,238,250,262
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseParameterGroup.java
+  s_69e611107e341c::t_4aa33ea99b22b1 37,57,285,369-371
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseParameterSingle.java
+  s_69e611107e341c::t_c300440578c6b9 35,55,275,351-353
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseParams.java
+  s_69e611107e341c::t_75d0623f505470 54,172,196,198,207,210-211
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseQuery.java
+  s_69e611107e341c::t_409e901a6b362a 41,61,970,1115-1117
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseResponse.java
+  s_69e611107e341c::t_a6249693f33583 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseUpdate.java
+  s_69e611107e341c::t_4f81f6da7ec367 39,59,859,973-975
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCasebulk.java
+  s_69e611107e341c::t_85e4b74e5280c3 35,55,170,246-248
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCasebulkCasesInner.java
+  s_69e611107e341c::t_0f322cfc5b27a2 39,59,937,1064-1066
+qase-api-client/src/main/java/io/qase/client/v1/models/TestStep.java
+  s_69e611107e341c::t_2d042242bc96d5 36,56,408,503-505
+qase-api-client/src/main/java/io/qase/client/v1/models/TestStepCreate.java
+  s_69e611107e341c::t_9330b94f18fbd2 34,54,364,446-448
+qase-api-client/src/main/java/io/qase/client/v1/models/TestStepResult.java
+  s_69e611107e341c::t_e155e7923fca64 36,56,377,467-469
+qase-api-client/src/main/java/io/qase/client/v1/models/TestStepResultCreate.java
+  s_69e611107e341c::t_46e6ef09ae2009 35,55,432,523-525
+qase-api-client/src/main/java/io/qase/client/v1/models/User.java
+  s_69e611107e341c::t_339d245d89faca 32,52,263,331-333
+qase-api-client/src/main/java/io/qase/client/v1/models/UserListResponse.java
+  s_69e611107e341c::t_9bdf75c30a8bb1 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/UserListResponseAllOfResult.java
+  s_69e611107e341c::t_7463e0d76265e0 35,55,248,321-323
+qase-api-client/src/main/java/io/qase/client/v1/models/UserResponse.java
+  s_69e611107e341c::t_82f42ee6954e43 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/UuidResponse.java
+  s_69e611107e341c::t_694817f6600621 33,53,186,249-251
+qase-api-client/src/main/java/io/qase/client/v1/models/UuidResponseAllOfResult.java
+  s_69e611107e341c::t_d818f77f79957c 33,53,160,222-224
+qase-api-v2-client/pom.xml
+  s_4e036c75b3a542::t_8a93a91f81d3cd 9
+qase-api-v2-client/src/main/java/io/qase/client/v2/ApiException.java
+  s_69e611107e341c::t_3b15f308b19ce7 24
+qase-api-v2-client/src/main/java/io/qase/client/v2/Configuration.java
+  s_69e611107e341c::t_188e812c260e0b 20
+qase-api-v2-client/src/main/java/io/qase/client/v2/Pair.java
+  s_69e611107e341c::t_69ec1d7a211f5c 16
+qase-api-v2-client/src/main/java/io/qase/client/v2/ServerConfiguration.java
+  s_69e611107e341c::t_6202795435d7db 21
+qase-api-v2-client/src/main/java/io/qase/client/v2/ServerVariable.java
+  s_69e611107e341c::t_7d03f12c4ebf59 21
+qase-api-v2-client/src/main/java/io/qase/client/v2/StringUtil.java
+  s_69e611107e341c::t_2a7876dc4bd295 19
+qase-api-v2-client/src/main/java/io/qase/client/v2/auth/ApiKeyAuth.java
+  s_69e611107e341c::t_782fee4786a240 23
+qase-api-v2-client/src/main/java/io/qase/client/v2/auth/Authentication.java
+  s_69e611107e341c::t_e385c96da5264e 23
+qase-api-v2-client/src/main/java/io/qase/client/v2/auth/HttpBearerAuth.java
+  s_69e611107e341c::t_cadc9400e84b9d 25
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/AbstractOpenApiSchema.java
+  s_69e611107e341c::t_38bfc2f3c85868 24,107
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/BaseResponse.java
+  s_69e611107e341c::t_82c5097510c17e 32,52,159,218-220
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/CreateResultsRequestV2.java
+  s_69e611107e341c::t_c6ea4cacac89da 35,55,170,243-245
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/CustomField.java
+  s_69e611107e341c::t_e49ccd80f84426 37,57,529,621-623
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/CustomFieldListResponse.java
+  s_69e611107e341c::t_858ffb78d05095 33,53,186,249-251
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/CustomFieldListResponseAllOfResult.java
+  s_69e611107e341c::t_7d8f78431ec059 35,55,248,321-323
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/CustomFieldOption.java
+  s_69e611107e341c::t_14d1ffcb105b5e 33,53,405,476-478
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/CustomFieldResponse.java
+  s_69e611107e341c::t_e31c1fd0091be6 33,53,186,249-251
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/RelationSuite.java
+  s_69e611107e341c::t_00eae1e2aefdbb 35,55,170,246-248
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/RelationSuiteItem.java
+  s_69e611107e341c::t_f931bf3f4d2cfa 33,53,197,266-268
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/ResultCreateBulkResponse.java
+  s_69e611107e341c::t_67ada8b7667f06 32,52,159,218-220
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/ResultCreateFields.java
+  s_69e611107e341c::t_c0244a298fbef1 32,52,471,569-571
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/ResultCreateResponse.java
+  s_69e611107e341c::t_3e5b7a3a4a3575 33,53,186,249-251
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/ResultCreateResponseAllOfResult.java
+  s_69e611107e341c::t_6a0f2677edb4cf 33,53,197,259-261
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/ResultExecution.java
+  s_69e611107e341c::t_52ebc9d698cad4 33,53,327,405-407
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/ResultRelations.java
+  s_69e611107e341c::t_748dc956dc5cba 34,54,172,235-237
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/ResultStep.java
+  s_69e611107e341c::t_8b51caaf76aee6 36,56,223,294-296
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/ResultStepData.java
+  s_69e611107e341c::t_4a8159406ad430 34,54,247,326-328
+qase-api-v2-client/src/main/java/io/qase/client/v2/models/ResultStepExecution.java
+  s_69e611107e341c::t_6954b785096c95 36,56,312,387-389
+qase-cucumber-v3-reporter/pom.xml
+  s_69e611107e341c::t_89c08834a6ca04 8
+qase-cucumber-v4-reporter/pom.xml
+  s_69e611107e341c::t_06c0386410d767 8
+qase-cucumber-v5-reporter/pom.xml
+  s_69e611107e341c::t_e3a8ea16f78fa5 8
+qase-cucumber-v6-reporter/pom.xml
+  s_69e611107e341c::t_423bf2338e6080 8
+qase-cucumber-v7-reporter/pom.xml
+  s_69e611107e341c::t_d5e3e42558b286 8
+qase-java-commons/pom.xml
+  s_69e611107e341c::t_50a6f369fcd074 9
+qase-junit4-reporter/pom.xml
+  s_69e611107e341c::t_f4e053db140801 8
+qase-junit5-reporter/pom.xml
+  s_69e611107e341c::t_7afb3a5aee4706 8
+qase-testng-reporter/pom.xml
+  s_69e611107e341c::t_bb6bff44ef9197 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fc53949af8ae19ae54d7b27f2778b198ea80cd85",
+  "prompts": {},
+  "sessions": {
+    "s_4e036c75b3a542": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1cd9e5b-ff9e-4153-a0a3-9a0cb6691b43",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    },
+    "s_69e611107e341c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "684901a6-9097-4079-8bdc-034987089df7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
