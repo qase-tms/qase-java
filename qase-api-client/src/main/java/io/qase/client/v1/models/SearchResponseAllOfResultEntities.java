@@ -75,7 +75,7 @@ import com.google.gson.JsonParseException;
 
 import io.qase.client.v1.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class SearchResponseAllOfResultEntities extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(SearchResponseAllOfResultEntities.class.getName());
 
@@ -322,6 +322,7 @@ public class SearchResponseAllOfResultEntities extends AbstractOpenApiSchema {
      * @return The actual instance of `RunQuery`
      * @throws ClassCastException if the instance is not `RunQuery`
      */
+    @SuppressWarnings("unchecked")
     public RunQuery getRunQuery() throws ClassCastException {
         return (RunQuery)super.getActualInstance();
     }
@@ -333,6 +334,7 @@ public class SearchResponseAllOfResultEntities extends AbstractOpenApiSchema {
      * @return The actual instance of `ResultQuery`
      * @throws ClassCastException if the instance is not `ResultQuery`
      */
+    @SuppressWarnings("unchecked")
     public ResultQuery getResultQuery() throws ClassCastException {
         return (ResultQuery)super.getActualInstance();
     }
@@ -344,6 +346,7 @@ public class SearchResponseAllOfResultEntities extends AbstractOpenApiSchema {
      * @return The actual instance of `RequirementQuery`
      * @throws ClassCastException if the instance is not `RequirementQuery`
      */
+    @SuppressWarnings("unchecked")
     public RequirementQuery getRequirementQuery() throws ClassCastException {
         return (RequirementQuery)super.getActualInstance();
     }
@@ -355,6 +358,7 @@ public class SearchResponseAllOfResultEntities extends AbstractOpenApiSchema {
      * @return The actual instance of `TestCaseQuery`
      * @throws ClassCastException if the instance is not `TestCaseQuery`
      */
+    @SuppressWarnings("unchecked")
     public TestCaseQuery getTestCaseQuery() throws ClassCastException {
         return (TestCaseQuery)super.getActualInstance();
     }
@@ -366,6 +370,7 @@ public class SearchResponseAllOfResultEntities extends AbstractOpenApiSchema {
      * @return The actual instance of `DefectQuery`
      * @throws ClassCastException if the instance is not `DefectQuery`
      */
+    @SuppressWarnings("unchecked")
     public DefectQuery getDefectQuery() throws ClassCastException {
         return (DefectQuery)super.getActualInstance();
     }
@@ -377,6 +382,7 @@ public class SearchResponseAllOfResultEntities extends AbstractOpenApiSchema {
      * @return The actual instance of `PlanQuery`
      * @throws ClassCastException if the instance is not `PlanQuery`
      */
+    @SuppressWarnings("unchecked")
     public PlanQuery getPlanQuery() throws ClassCastException {
         return (PlanQuery)super.getActualInstance();
     }

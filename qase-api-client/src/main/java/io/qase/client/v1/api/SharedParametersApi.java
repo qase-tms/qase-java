@@ -33,7 +33,6 @@ import io.qase.client.v1.models.SharedParameterResponse;
 import io.qase.client.v1.models.SharedParameterUpdate;
 import java.util.UUID;
 import io.qase.client.v1.models.UuidResponse;
-import io.qase.client.v1.models.UuidResponse1;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -307,7 +306,7 @@ public class SharedParametersApi {
      * Delete shared parameter
      * Delete shared parameter along with all its usages in test cases and reviews.
      * @param id Identifier. (required)
-     * @return UuidResponse1
+     * @return UuidResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -321,8 +320,8 @@ public class SharedParametersApi {
         <tr><td> 429 </td><td> Too Many Requests. </td><td>  -  </td></tr>
      </table>
      */
-    public UuidResponse1 deleteSharedParameter(@javax.annotation.Nonnull UUID id) throws ApiException {
-        ApiResponse<UuidResponse1> localVarResp = deleteSharedParameterWithHttpInfo(id);
+    public UuidResponse deleteSharedParameter(@javax.annotation.Nonnull UUID id) throws ApiException {
+        ApiResponse<UuidResponse> localVarResp = deleteSharedParameterWithHttpInfo(id);
         return localVarResp.getData();
     }
 
@@ -330,7 +329,7 @@ public class SharedParametersApi {
      * Delete shared parameter
      * Delete shared parameter along with all its usages in test cases and reviews.
      * @param id Identifier. (required)
-     * @return ApiResponse&lt;UuidResponse1&gt;
+     * @return ApiResponse&lt;UuidResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -344,9 +343,9 @@ public class SharedParametersApi {
         <tr><td> 429 </td><td> Too Many Requests. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UuidResponse1> deleteSharedParameterWithHttpInfo(@javax.annotation.Nonnull UUID id) throws ApiException {
+    public ApiResponse<UuidResponse> deleteSharedParameterWithHttpInfo(@javax.annotation.Nonnull UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteSharedParameterValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<UuidResponse1>(){}.getType();
+        Type localVarReturnType = new TypeToken<UuidResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -369,10 +368,10 @@ public class SharedParametersApi {
         <tr><td> 429 </td><td> Too Many Requests. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteSharedParameterAsync(@javax.annotation.Nonnull UUID id, final ApiCallback<UuidResponse1> _callback) throws ApiException {
+    public okhttp3.Call deleteSharedParameterAsync(@javax.annotation.Nonnull UUID id, final ApiCallback<UuidResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteSharedParameterValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<UuidResponse1>(){}.getType();
+        Type localVarReturnType = new TypeToken<UuidResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -786,7 +785,7 @@ public class SharedParametersApi {
      * 
      * @param id Identifier. (required)
      * @param sharedParameterUpdate  (required)
-     * @return UuidResponse1
+     * @return UuidResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -800,8 +799,8 @@ public class SharedParametersApi {
         <tr><td> 429 </td><td> Too Many Requests. </td><td>  -  </td></tr>
      </table>
      */
-    public UuidResponse1 updateSharedParameter(@javax.annotation.Nonnull UUID id, @javax.annotation.Nonnull SharedParameterUpdate sharedParameterUpdate) throws ApiException {
-        ApiResponse<UuidResponse1> localVarResp = updateSharedParameterWithHttpInfo(id, sharedParameterUpdate);
+    public UuidResponse updateSharedParameter(@javax.annotation.Nonnull UUID id, @javax.annotation.Nonnull SharedParameterUpdate sharedParameterUpdate) throws ApiException {
+        ApiResponse<UuidResponse> localVarResp = updateSharedParameterWithHttpInfo(id, sharedParameterUpdate);
         return localVarResp.getData();
     }
 
@@ -810,7 +809,7 @@ public class SharedParametersApi {
      * 
      * @param id Identifier. (required)
      * @param sharedParameterUpdate  (required)
-     * @return ApiResponse&lt;UuidResponse1&gt;
+     * @return ApiResponse&lt;UuidResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -824,9 +823,9 @@ public class SharedParametersApi {
         <tr><td> 429 </td><td> Too Many Requests. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UuidResponse1> updateSharedParameterWithHttpInfo(@javax.annotation.Nonnull UUID id, @javax.annotation.Nonnull SharedParameterUpdate sharedParameterUpdate) throws ApiException {
+    public ApiResponse<UuidResponse> updateSharedParameterWithHttpInfo(@javax.annotation.Nonnull UUID id, @javax.annotation.Nonnull SharedParameterUpdate sharedParameterUpdate) throws ApiException {
         okhttp3.Call localVarCall = updateSharedParameterValidateBeforeCall(id, sharedParameterUpdate, null);
-        Type localVarReturnType = new TypeToken<UuidResponse1>(){}.getType();
+        Type localVarReturnType = new TypeToken<UuidResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -850,10 +849,10 @@ public class SharedParametersApi {
         <tr><td> 429 </td><td> Too Many Requests. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSharedParameterAsync(@javax.annotation.Nonnull UUID id, @javax.annotation.Nonnull SharedParameterUpdate sharedParameterUpdate, final ApiCallback<UuidResponse1> _callback) throws ApiException {
+    public okhttp3.Call updateSharedParameterAsync(@javax.annotation.Nonnull UUID id, @javax.annotation.Nonnull SharedParameterUpdate sharedParameterUpdate, final ApiCallback<UuidResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateSharedParameterValidateBeforeCall(id, sharedParameterUpdate, _callback);
-        Type localVarReturnType = new TypeToken<UuidResponse1>(){}.getType();
+        Type localVarReturnType = new TypeToken<UuidResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

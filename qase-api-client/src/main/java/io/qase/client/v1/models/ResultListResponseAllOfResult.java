@@ -32,6 +32,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -51,7 +52,7 @@ import io.qase.client.v1.JSON;
 /**
  * ResultListResponseAllOfResult
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class ResultListResponseAllOfResult {
   public static final String SERIALIZED_NAME_TOTAL = "total";
   @SerializedName(SERIALIZED_NAME_TOTAL)
@@ -82,7 +83,7 @@ public class ResultListResponseAllOfResult {
   }
 
   /**
-   * Get total
+   * A number of results in the project, counted up to the pagination bound.
    * @return total
    */
   @javax.annotation.Nullable
@@ -101,7 +102,7 @@ public class ResultListResponseAllOfResult {
   }
 
   /**
-   * Get filtered
+   * A number of results that match the filters, counted up to the pagination bound.
    * @return filtered
    */
   @javax.annotation.Nullable
@@ -120,7 +121,7 @@ public class ResultListResponseAllOfResult {
   }
 
   /**
-   * Get count
+   * A number of results in the current page.
    * @return count
    */
   @javax.annotation.Nullable
@@ -244,10 +245,7 @@ public class ResultListResponseAllOfResult {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -320,7 +318,9 @@ public class ResultListResponseAllOfResult {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());
