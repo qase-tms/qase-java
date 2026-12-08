@@ -1,11 +1,13 @@
 package io.qase.commons.reporters;
 
 import io.qase.commons.config.ConfigFactory;
+import io.qase.commons.config.Mode;
 import io.qase.commons.config.QaseConfig;
 import io.qase.commons.logger.Logger;
 import io.qase.commons.utils.HostInfo;
 
 
+import java.util.Collections;
 import java.util.Map;
 
 public class CoreReporterFactory {
@@ -34,15 +36,22 @@ public class CoreReporterFactory {
             logger.setFileEnabled(config.logging.file || config.debug);
             
             logger.debug("Qase config: %s", config);
-            HostInfo hostInfoCollector = new HostInfo();
-            Map<String, String> hostInfo = hostInfoCollector.getHostInfo(
-                reporterVersion != null ? reporterVersion : CoreReporterFactory.class.getPackage().getImplementationVersion(),
-                frameworkName, frameworkVersion);
-            logger.debug("Using host info: %s", hostInfo.toString());
+            Map<String, String> hostInfo = Collections.emptyMap();
+            if (needsHostInfo(config)) {
+                hostInfo = new HostInfo().getHostInfo(
+                    reporterVersion != null ? reporterVersion : CoreReporterFactory.class.getPackage().getImplementationVersion(),
+                    frameworkName, frameworkVersion);
+                logger.debug("Using host info: %s", hostInfo.toString());
+            }
             instance = new CoreReporter(config, reporterName, reporterVersion, frameworkName, frameworkVersion, hostInfo);
             registerShutdownHook(instance);
         }
         return instance;
+    }
+
+    // Host info spawns `mvn --version` / `gradle --version` and only feeds TestOps request headers.
+    static boolean needsHostInfo(QaseConfig config) {
+        return Mode.TESTOPS.name().equals(config.getMode()) || Mode.TESTOPS.name().equals(config.getFallback());
     }
 
     // Some runners (e.g. JUnit4 under Gradle) never signal the end of the whole run,

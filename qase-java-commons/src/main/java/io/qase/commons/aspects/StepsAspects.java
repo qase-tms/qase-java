@@ -62,14 +62,18 @@ public final class StepsAspects {
 
     private static String getTitle(JoinPoint joinPoint, String stepsTitle) {
         String[] parameterNames = ((MethodSignature) joinPoint.getSignature()).getParameterNames();
-        Object[] args = joinPoint.getArgs();
+        return formatTitle(stepsTitle, parameterNames, joinPoint.getArgs());
+    }
+
+    static String formatTitle(String stepsTitle, String[] parameterNames, Object[] args) {
         Map<String, String> params = new HashMap<>();
         for (int i = 0; i < parameterNames.length; i++) {
             params.put(String.format("{%s}", parameterNames[i]), getString(args[i]));
         }
         for (Map.Entry<String, String> entry : params.entrySet()) {
             if (stepsTitle.contains(entry.getKey())) {
-                stepsTitle = stepsTitle.replaceAll("\\" + entry.getKey(), entry.getValue());
+                // Literal replace: argument values may contain '$' or '\', which replaceAll would read as regex syntax.
+                stepsTitle = stepsTitle.replace(entry.getKey(), entry.getValue());
             }
         }
         return stepsTitle;

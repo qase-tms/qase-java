@@ -115,7 +115,7 @@ public class FileWriter implements Writer {
 
                 return reportAttachment;
             } catch (IOException e) {
-                logger.error("Failed to save attachment: {}", attachment.filePath, e);
+                logger.error("Failed to save attachment %s: %s", attachment.filePath, e.getMessage());
                 return null;
             }
         }
@@ -146,13 +146,13 @@ public class FileWriter implements Writer {
                 
                 return reportAttachment;
             } catch (IOException e) {
-                logger.error("Failed to write attachment content to file: {}", e.getMessage(), e);
+                logger.error("Failed to write attachment content to file: %s", e.getMessage());
                 return null;
             }
         }
         
         // No valid content provided - return null instead of incomplete object
-        logger.error("Attachment {} has no valid content (filePath, content, or contentBytes)", attachment.id);
+        logger.error("Attachment %s has no valid content (filePath, content, or contentBytes)", attachment.id);
         return null;
     }
 

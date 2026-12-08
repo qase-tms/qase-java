@@ -232,10 +232,12 @@ public class TestopsReporter implements InternalReporter {
             statTotalAttachments.addAndGet(attachmentCount);
             statTotalBytes.addAndGet(batchBytes);
             statTotalUploadTimeMs.addAndGet(elapsedMs);
-        } catch (QaseException e) {
+        } catch (QaseException | RuntimeException e) {
+            // A RuntimeException (e.g. from result conversion) would otherwise vanish inside the
+            // executor and the run would be completed over missing data.
             statFailedBatches.incrementAndGet();
             statFailedResults.addAndGet(batch.size());
-            logger.error("Batch upload failed, %d results dropped: %s", batch.size(), e.getMessage());
+            logger.error("Batch upload failed, %d results dropped: %s", batch.size(), e.toString());
         }
     }
 

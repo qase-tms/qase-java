@@ -1,6 +1,9 @@
 package io.qase.commons.utils;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 import io.qase.commons.logger.Logger;
@@ -91,15 +94,28 @@ public final class CucumberUtils {
         return tags.stream()
                 .map(tag -> tag.split(DELIMITER))
                 .filter(split -> QASE_FIELDS.equalsIgnoreCase(split[0]) && split.length == 2)
-                .map(split -> {
-                    try {
-                        return new Gson().fromJson(split[1].replaceAll("'", "\""), Map.class);
-                    } catch (JsonSyntaxException e) {
-                        return new HashMap<String, String>();
-                    }
-                })
+                .map(split -> parseFields(split[1]))
                 .findFirst()
                 .orElse(new HashMap<>());
+    }
+
+    // Values are kept as strings: typed JSON values (numbers, booleans) would otherwise reach
+    // the uploader as Double/Boolean and fail it with a ClassCastException.
+    private static Map<String, String> parseFields(String json) {
+        Map<String, String> fields = new HashMap<>();
+        try {
+            JsonObject object = JsonParser.parseString(json.replaceAll("'", "\"")).getAsJsonObject();
+            for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
+                JsonElement value = entry.getValue();
+                if (value.isJsonNull()) {
+                    continue;
+                }
+                fields.put(entry.getKey(), value.isJsonPrimitive() ? value.getAsString() : value.toString());
+            }
+        } catch (JsonSyntaxException | IllegalStateException e) {
+            return new HashMap<>();
+        }
+        return fields;
     }
 
     public static List<String> getCaseTags(List<String> tags) {

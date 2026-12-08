@@ -27,6 +27,10 @@ public class Methods {
     }
 
     public static void addAttachments(String... attachments) {
+        if (noCaseInProgress()) {
+            return;
+        }
+
         List<Attachment> attachmentList = Arrays.stream(attachments)
                 .map(path -> {
                     Attachment attachment = new Attachment();
@@ -37,14 +41,14 @@ public class Methods {
                 })
                 .collect(Collectors.toList());
 
-        if (StepStorage.isStepInProgress()) {
-            StepStorage.getCurrentStep().attachments.addAll(attachmentList);
-        } else {
-            CasesStorage.getCurrentCase().attachments.addAll(attachmentList);
-        }
+        attachmentList.forEach(Methods::addToCurrentCaseOrStep);
     }
 
     public static void addAttachment(String fileName, String content, String contentType) {
+        if (noCaseInProgress()) {
+            return;
+        }
+
         Attachment attachment = new Attachment();
         attachment.fileName = fileName;
         attachment.mimeType = contentType;
@@ -63,14 +67,14 @@ public class Methods {
             attachment.content = content;
         }
 
-        if (StepStorage.isStepInProgress()) {
-            StepStorage.getCurrentStep().attachments.add(attachment);
-        } else {
-            CasesStorage.getCurrentCase().attachments.add(attachment);
-        }
+        addToCurrentCaseOrStep(attachment);
     }
 
     public static void addAttachment(String fileName, byte[] content, String contentType) {
+        if (noCaseInProgress()) {
+            return;
+        }
+
         Attachment attachment = new Attachment();
         attachment.fileName = fileName;
         attachment.mimeType = contentType;
@@ -89,10 +93,23 @@ public class Methods {
             attachment.contentBytes = content;
         }
 
+        addToCurrentCaseOrStep(attachment);
+    }
+
+    private static void addToCurrentCaseOrStep(Attachment attachment) {
         if (StepStorage.isStepInProgress()) {
             StepStorage.getCurrentStep().attachments.add(attachment);
         } else {
             CasesStorage.getCurrentCase().attachments.add(attachment);
         }
+    }
+
+    // Called from setup hooks or from threads other than the test's; it must not fail the user's test.
+    private static boolean noCaseInProgress() {
+        if (StepStorage.isStepInProgress() || CasesStorage.isCaseInProgress()) {
+            return false;
+        }
+        logger.warn("Attachment ignored: no test case is in progress on this thread");
+        return true;
     }
 }
