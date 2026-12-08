@@ -1,3 +1,15 @@
+# qase-java 4.1.68
+
+## Bug fixes
+
+- A batch of results could be lost silently. An unexpected error while preparing results for upload (for example, a numeric value in Cucumber `@QaseFields`) escaped the upload thread unnoticed, and the run was then completed as if nothing was missing. Such a batch is now counted as failed, and the run is left open, as for any other failed batch.
+- `Qase.attach(...)` called while no test case is running (JUnit 5 `@BeforeEach`/`@BeforeAll`, JUnit 4 and TestNG `@BeforeClass`, or a test body on another thread) threw a `NullPointerException` into the test. It now logs a warning and ignores the attachment, as `Qase.comment(...)` already did.
+- Cucumber: `@QaseFields` values that are JSON numbers or booleans (`@QaseFields={'priority':1}`) are now sent as strings (`"1"`, `"true"`).
+- `@Step` titles: an argument containing `$` or `\` made the step throw inside the test. Values are now substituted as-is.
+- With `debug` enabled, the configuration dump printed the API token to the console and `logs/log.txt`. The token is now masked.
+- The reporter no longer runs `mvn --version` / `gradle --version` at startup unless TestOps is the mode or the fallback. This removes the startup delay and the `Error executing command` output when the reporter is off or in report mode.
+- Fixed log messages that printed `{}` instead of attachment details, and an unreadable list of supported modes.
+
 # qase-java 4.1.67
 
 ## What's new

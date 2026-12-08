@@ -1,9 +1,11 @@
 package io.qase.commons.config;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import io.qase.commons.logger.Logger;
 import io.qase.commons.utils.StatusMappingUtils;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -38,7 +40,7 @@ public class QaseConfig {
             this.mode = Mode.valueOf(mode.toUpperCase());
         } catch (IllegalArgumentException e) {
             this.mode = Mode.OFF;
-            logger.error("Unknown mode: %s. Supported modes: %s", mode, Mode.values());
+            logger.error("Unknown mode: %s. Supported modes: %s", mode, Arrays.toString(Mode.values()));
         }
     }
 
@@ -47,7 +49,7 @@ public class QaseConfig {
             this.fallback = Mode.valueOf(fallback.toUpperCase());
         } catch (IllegalArgumentException e) {
             this.fallback = Mode.OFF;
-            logger.error("Unknown fallback mode: %s. Supported modes: %s", fallback, Mode.values());
+            logger.error("Unknown fallback mode: %s. Supported modes: %s", fallback, Arrays.toString(Mode.values()));
         }
     }
 
@@ -95,10 +97,15 @@ public class QaseConfig {
         }
     }
 
+    // Printed in debug mode to the console and the log file, so the token is masked.
     @Override
     public String toString() {
         Gson gson = new Gson();
-        return gson.toJson(this);
+        JsonObject json = gson.toJsonTree(this).getAsJsonObject();
+        if (testops != null && testops.api != null && testops.api.token != null && !testops.api.token.isEmpty()) {
+            json.getAsJsonObject("testops").getAsJsonObject("api").addProperty("token", "***");
+        }
+        return gson.toJson(json);
     }
 }
 

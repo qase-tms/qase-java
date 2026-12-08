@@ -70,6 +70,22 @@ class TestopsReporterFailedBatchTest {
         verify(clientMock, never()).completeTestRun(anyLong());
     }
 
+    // A RuntimeException while converting a result used to escape uploadBatch and
+    // vanish inside the executor: the batch was lost and the run still completed.
+    @Test
+    void runIsNotCompletedWhenABatchFailedWithARuntimeException() throws Exception {
+        doThrow(new ClassCastException("Double cannot be cast to String"))
+                .when(clientMock).uploadResults(anyLong(), anyList());
+
+        TestopsReporter reporter = new TestopsReporter(config.testops, clientMock);
+        reporter.startTestRun();
+        reporter.addResult(passedResult("test one"));
+        reporter.completeTestRun();
+
+        verify(clientMock, times(1)).uploadResults(anyLong(), anyList());
+        verify(clientMock, never()).completeTestRun(anyLong());
+    }
+
     @Test
     void publicReportIsNotEnabledWhenABatchFailedToUpload() throws Exception {
         config.testops.showPublicReportLink = true;
