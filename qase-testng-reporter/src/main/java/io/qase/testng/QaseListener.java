@@ -75,9 +75,7 @@ public class QaseListener implements IExecutionListener,
 
     @Override
     public void onTestFailure(ITestResult tr) {
-        TestResultStatus status = ExceptionUtils.isAssertionFailure(tr.getThrowable()) ?
-            TestResultStatus.FAILED : TestResultStatus.INVALID;
-        this.stopTestCase(tr, status);
+        this.stopTestCase(tr, failureStatus(tr));
     }
 
     @Override
@@ -86,7 +84,17 @@ public class QaseListener implements IExecutionListener,
             TestResult result = startTestCase(tr);
             CasesStorage.startCase(result);
         }
-        this.stopTestCase(tr, TestResultStatus.SKIPPED);
+        this.stopTestCase(tr, skippedStatus(tr));
+    }
+
+    // A failed attempt that the retry analyzer re-runs reaches the listener as SKIP with wasRetried() set.
+    static TestResultStatus skippedStatus(ITestResult tr) {
+        return tr.wasRetried() ? failureStatus(tr) : TestResultStatus.SKIPPED;
+    }
+
+    private static TestResultStatus failureStatus(ITestResult tr) {
+        return ExceptionUtils.isAssertionFailure(tr.getThrowable()) ?
+            TestResultStatus.FAILED : TestResultStatus.INVALID;
     }
 
     private TestResult startTestCase(ITestResult result) {

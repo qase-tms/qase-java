@@ -36,6 +36,8 @@ public class QaseEventListener extends AbstractCucumberEventListener
         publisher.registerHandlerFor(TestRunFinished.class, e -> onTestRunFinished());
         publisher.registerHandlerFor(TestStepStarted.class, e -> onTestStepStarted(e.getTestStep() instanceof PickleStepTestStep));
         publisher.registerHandlerFor(TestStepFinished.class, this::testStepFinished);
+        publisher.registerHandlerFor(EmbedEvent.class, e -> onEmbed(e.getData(), e.getMediaType(), e.getName()));
+        publisher.registerHandlerFor(WriteEvent.class, e -> onWrite(e.getText()));
     }
 
     private void scenarioRead(TestSourceRead event) {
@@ -53,8 +55,11 @@ public class QaseEventListener extends AbstractCucumberEventListener
                 if (!cells.isEmpty()) {
                     StepStorage.getCurrentStep().data.inputData = CucumberUtils.formatTable(cells);
                 }
+            } else if (step.getStep().getArgument() instanceof DocStringArgument) {
+                StepStorage.getCurrentStep().data.inputData =
+                        ((DocStringArgument) step.getStep().getArgument()).getContent();
             }
-            onTestStepFinished(true, stepText, stepStatus);
+            onTestStepFinished(true, stepText, stepStatus, testStepFinished.getResult().getError());
         }
     }
 

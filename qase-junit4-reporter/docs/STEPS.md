@@ -92,6 +92,19 @@ private void verifyTotal(double expectedTotal) {
 
 Parameter names must match exactly: `@Step("Login as {username}")` requires a method parameter named `username`.
 
+### Expected Result and Input Data
+
+`@Step` also takes an optional expected result and input data. Both show up on the step in Qase and support the same `{paramName}` placeholders:
+
+```java
+@Step(value = "Log in as {username}",
+      expectedResult = "The dashboard of {username} opens",
+      data = "username={username}")
+private void login(String username, String password) {
+    // ...
+}
+```
+
 ---
 
 ## Nested Steps
@@ -244,6 +257,8 @@ Step status is determined automatically based on method execution:
 | Throws any exception | `FAILED` |
 
 There is no manual status control via annotation. Status is determined by whether the method throws an exception. If an assertion fails (throws `AssertionError`), the step is marked `FAILED`. If the method completes normally, it's `PASSED`.
+
+The exception of a failed step is shown as the step comment in Qase.
 
 ```java
 @Step("Validate response code")

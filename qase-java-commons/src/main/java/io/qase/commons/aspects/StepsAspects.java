@@ -32,14 +32,8 @@ public final class StepsAspects {
 
     @AfterReturning(pointcut = "method() && withStepAnnotation()")
     public void stepFinished(JoinPoint joinPoint) {
-        MethodSignature methodSignature = (MethodSignature) joinPoint.getSignature();
-        Step stepAnnotation = methodSignature.getMethod().getAnnotation(Step.class);
-        String stepsTitle = stepAnnotation.value();
-
-        stepsTitle = getTitle(joinPoint, stepsTitle);
-
         StepResult step = StepStorage.getCurrentStep();
-        step.data.action = stepsTitle;
+        fillData(joinPoint, step);
         step.execution.status = StepResultStatus.PASSED;
 
         StepStorage.stopStep();
@@ -47,22 +41,27 @@ public final class StepsAspects {
 
     @AfterThrowing(pointcut = "method() && withStepAnnotation()", throwing = "e")
     public void stepFailed(JoinPoint joinPoint, Throwable e) {
-        MethodSignature methodSignature = (MethodSignature) joinPoint.getSignature();
-        Step stepAnnotation = methodSignature.getMethod().getAnnotation(Step.class);
-        String stepsTitle = stepAnnotation.value();
-        stepsTitle = getTitle(joinPoint, stepsTitle);
-
         StepResult step = StepStorage.getCurrentStep();
-        step.data.action = stepsTitle;
+        fillData(joinPoint, step);
         step.execution.status = StepResultStatus.FAILED;
         step.throwable = e;
 
         StepStorage.stopStep();
     }
 
-    private static String getTitle(JoinPoint joinPoint, String stepsTitle) {
-        String[] parameterNames = ((MethodSignature) joinPoint.getSignature()).getParameterNames();
-        return formatTitle(stepsTitle, parameterNames, joinPoint.getArgs());
+    private static void fillData(JoinPoint joinPoint, StepResult step) {
+        MethodSignature methodSignature = (MethodSignature) joinPoint.getSignature();
+        Step stepAnnotation = methodSignature.getMethod().getAnnotation(Step.class);
+        String[] parameterNames = methodSignature.getParameterNames();
+        Object[] args = joinPoint.getArgs();
+
+        step.data.action = formatTitle(stepAnnotation.value(), parameterNames, args);
+        if (!stepAnnotation.expectedResult().isEmpty()) {
+            step.data.expectedResult = formatTitle(stepAnnotation.expectedResult(), parameterNames, args);
+        }
+        if (!stepAnnotation.data().isEmpty()) {
+            step.data.inputData = formatTitle(stepAnnotation.data(), parameterNames, args);
+        }
     }
 
     static String formatTitle(String stepsTitle, String[] parameterNames, Object[] args) {

@@ -14,6 +14,7 @@ import io.qase.commons.config.QaseConfig;
 import io.qase.commons.logger.Logger;
 import io.qase.commons.models.domain.Attachment;
 import io.qase.commons.models.domain.TestResult;
+import io.qase.commons.utils.AttachmentStaging;
 import io.qase.commons.utils.QaseHostUtils;
 import io.qase.commons.utils.RetryHelper;
 import org.apache.commons.lang3.NotImplementedException;
@@ -506,11 +507,6 @@ public class ApiClientV1 implements io.qase.commons.client.ApiClient {
         }
     }
 
-    private static String sanitizeForFileName(String fileName) {
-        if (fileName == null) return "unknown";
-        return fileName.replaceAll("[^a-zA-Z0-9._-]", "_");
-    }
-
     /**
      * Prepares files from attachments and validates individual file sizes
      */
@@ -530,8 +526,7 @@ public class ApiClientV1 implements io.qase.commons.client.ApiClient {
                 }
             } else if (attachment.content != null) {
                 try {
-                    File tempFile = File.createTempFile("qase-attachment-", "-" + sanitizeForFileName(attachment.fileName));
-                    tempFile.deleteOnExit();
+                    File tempFile = AttachmentStaging.createFile(attachment.fileName);
                     try (FileWriter fw = new FileWriter(tempFile)) {
                         fw.write(attachment.content);
                     }
@@ -544,8 +539,7 @@ public class ApiClientV1 implements io.qase.commons.client.ApiClient {
                 }
             } else if (attachment.contentBytes != null) {
                 try {
-                    File tempFile = File.createTempFile("qase-attachment-", "-" + sanitizeForFileName(attachment.fileName));
-                    tempFile.deleteOnExit();
+                    File tempFile = AttachmentStaging.createFile(attachment.fileName);
                     try (FileOutputStream fos = new FileOutputStream(tempFile)) {
                         fos.write(attachment.contentBytes);
                     }
@@ -567,7 +561,7 @@ public class ApiClientV1 implements io.qase.commons.client.ApiClient {
                 logger.error("File too large, skipping: %s (%d bytes, max %d bytes)", 
                     attachment.fileName, fileSize, MAX_FILE_SIZE);
                 if (removeFile && file.exists()) {
-                    file.delete();
+                    AttachmentStaging.delete(file);
                 }
                 continue;
             }
@@ -630,7 +624,7 @@ public class ApiClientV1 implements io.qase.commons.client.ApiClient {
     private void cleanupFileInfos(List<FileInfo> fileInfos) {
         for (FileInfo fileInfo : fileInfos) {
             if (fileInfo.file != null && fileInfo.file.exists() && fileInfo.shouldRemove) {
-                fileInfo.file.delete();
+                AttachmentStaging.delete(fileInfo.file);
             }
         }
     }

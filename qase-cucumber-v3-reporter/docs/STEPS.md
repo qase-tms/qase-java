@@ -155,7 +155,7 @@ public class VerificationSteps {
 
 ## Data Tables in Steps
 
-Cucumber data tables are automatically captured in Qase step data (available since v4.1.4 for Cucumber v5-v7):
+Cucumber data tables are automatically captured in Qase step data:
 
 ### Feature with Data Table
 
@@ -199,7 +199,18 @@ public class UserSteps {
 
 **Note:** The data table content is automatically captured in the step's `inputData` field in Qase, providing visibility into the test data used.
 
-Data table capture is available in Cucumber v5, v6, and v7 reporters. Cucumber v3 and v4 reporters do not capture data tables.
+In a `Scenario Outline`, the table shows the values substituted from `Examples`, not the `<placeholder>` names.
+
+### Doc Strings
+
+A doc string argument is captured in the step's `inputData` field the same way:
+
+```gherkin
+    When the client sends the request:
+      """
+      {"name": "Alice"}
+      """
+```
 
 ---
 

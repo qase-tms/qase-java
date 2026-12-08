@@ -289,6 +289,7 @@ public class TestopsReporter implements InternalReporter {
         }
 
         String statusName = result.execution.status.name();
-        return config.statusFilter.contains(statusName);
+        return config.statusFilter.stream()
+                .anyMatch(status -> status != null && status.trim().equalsIgnoreCase(statusName));
     }
 }

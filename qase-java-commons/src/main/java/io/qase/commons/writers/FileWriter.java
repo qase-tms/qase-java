@@ -6,6 +6,7 @@ import io.qase.commons.QaseException;
 import io.qase.commons.config.ConnectionConfig;
 import io.qase.commons.config.Format;
 import io.qase.commons.logger.Logger;
+import io.qase.commons.utils.AttachmentStaging;
 import io.qase.commons.models.domain.Attachment;
 import io.qase.commons.models.domain.ThrowableAdapter;
 import io.qase.commons.models.report.ReportAttachment;
@@ -105,7 +106,7 @@ public class FileWriter implements Writer {
                 reportAttachment.filePath = destination.toString();
 
                 if (attachment.isStagedTempFile) {
-                    Files.deleteIfExists(source);
+                    AttachmentStaging.delete(source.toFile());
                 }
 
                 // Set file name from source if not already set

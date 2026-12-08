@@ -782,6 +782,7 @@ The reporter automatically classifies test results based on the type of failure:
 | FAILURE (assertion) | failed | Test failed due to assertion error (`AssertionError`, `assertEquals`, etc.) |
 | FAILURE (other) | invalid | Test failed due to non-assertion error (`NullPointerException`, `RuntimeException`, etc.) |
 | SKIP | skipped | Test was skipped |
+| SKIP of a retried attempt (`IRetryAnalyzer`) | failed / invalid | The attempt failed and was run again; classified like FAILURE |
 
 The distinction between `failed` and `invalid` helps you separate real test failures from infrastructure or code issues:
 
@@ -789,6 +790,8 @@ The distinction between `failed` and `invalid` helps you separate real test fail
 - **invalid** — the test could not complete due to an unexpected error (e.g., `NullPointerException`, network timeout, missing resource). This indicates a problem with the test environment or test code itself.
 
 The reporter detects assertion libraries automatically, including TestNG (`org.testng`), AssertJ (`org.assertj`), and OpenTest4J (`org.opentest4j`).
+
+With a retry analyzer, every attempt is sent as a result of the same case. Qase shows the last one and keeps the earlier attempts, each with its error.
 
 ---
 

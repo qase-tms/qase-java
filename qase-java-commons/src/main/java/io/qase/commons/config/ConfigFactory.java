@@ -21,6 +21,48 @@ public class ConfigFactory {
 
     private static final String CONFIG_FILE_NAME = "qase.config.json";
 
+    // Dotted names mirror the qase.config.json keys; the reporter docs show them as `-Dqase.*`.
+    private static final Map<String, String[]> PROPERTY_ALIASES = new HashMap<>();
+
+    static {
+        alias("QASE_MODE", "qase.mode");
+        alias("QASE_FALLBACK", "qase.fallback");
+        alias("QASE_ENVIRONMENT", "qase.environment");
+        alias("QASE_ROOT_SUITE", "qase.rootSuite");
+        alias("QASE_DEBUG", "qase.debug");
+        alias("QASE_STATUS_MAPPING", "qase.statusMapping");
+        alias("QASE_LOGGING_CONSOLE", "qase.logging.console");
+        alias("QASE_LOGGING_FILE", "qase.logging.file");
+        alias("QASE_TESTOPS_PROJECT", "qase.testops.project");
+        alias("QASE_TESTOPS_DEFECT", "qase.testops.defect");
+        alias("QASE_TESTOPS_API_TOKEN", "qase.testops.api.token");
+        alias("QASE_TESTOPS_API_HOST", "qase.testops.api.host");
+        alias("QASE_TESTOPS_API_TIMEOUT_SECONDS", "qase.testops.api.timeoutSeconds");
+        alias("QASE_TESTOPS_RUN_ID", "qase.testops.run.id");
+        alias("QASE_TESTOPS_RUN_TITLE", "qase.testops.run.title");
+        alias("QASE_TESTOPS_RUN_DESCRIPTION", "qase.testops.run.description");
+        alias("QASE_TESTOPS_RUN_COMPLETE", "qase.testops.run.complete");
+        alias("QASE_TESTOPS_RUN_TAGS", "qase.testops.run.tags");
+        alias("QASE_TESTOPS_RUN_EXTERNAL_LINK_TYPE", "qase.testops.run.externalLink.type");
+        alias("QASE_TESTOPS_RUN_EXTERNAL_LINK", "qase.testops.run.externalLink.link");
+        alias("QASE_TESTOPS_RUN_CONFIGURATIONS", "qase.testops.run.configurations");
+        alias("QASE_TESTOPS_CONFIGURATIONS_CREATE_IF_NOT_EXISTS",
+                "qase.testops.run.configurations.createIfNotExists", "qase.testops.configurations.createIfNotExists");
+        alias("QASE_TESTOPS_SHOW_PUBLIC_REPORT_LINK", "qase.testops.showPublicReportLink");
+        alias("QASE_TESTOPS_PLAN_ID", "qase.testops.plan.id");
+        alias("QASE_TESTOPS_BATCH_SIZE", "qase.testops.batch.size");
+        alias("QASE_TESTOPS_BATCH_UPLOAD_TIMEOUT", "qase.testops.batch.uploadTimeout");
+        alias("QASE_TESTOPS_BATCH_UPLOAD_THREADS", "qase.testops.batch.uploadThreads");
+        alias("QASE_TESTOPS_STATUS_FILTER", "qase.testops.statusFilter");
+        alias("QASE_REPORT_DRIVER", "qase.report.driver");
+        alias("QASE_REPORT_CONNECTION_FORMAT", "qase.report.connection.format", "qase.report.connection.local.format");
+        alias("QASE_REPORT_CONNECTION_PATH", "qase.report.connection.path", "qase.report.connection.local.path");
+    }
+
+    private static void alias(String key, String... aliases) {
+        PROPERTY_ALIASES.put(key, aliases);
+    }
+
     public static QaseConfig loadConfig() {
         // load from file
         QaseConfig qaseConfig = loadFromFile(new QaseConfig());
@@ -203,12 +245,27 @@ public class ConfigFactory {
                 .orElse(defaultValue);
     }
 
+    // A QASE_* system property wins over its dotted alias.
+    private static String property(String key) {
+        String value = System.getProperty(key);
+        if (value != null) {
+            return value;
+        }
+        for (String alias : PROPERTY_ALIASES.getOrDefault(key, new String[0])) {
+            value = System.getProperty(alias);
+            if (value != null) {
+                return value;
+            }
+        }
+        return null;
+    }
+
     private static String getProperty(String key, String defaultValue) {
-        return Optional.ofNullable(System.getProperty(key)).orElse(defaultValue);
+        return Optional.ofNullable(property(key)).orElse(defaultValue);
     }
 
     private static String[] getPropertyArray(String key, String[] defaultValue) {
-        return Optional.ofNullable(System.getProperty(key))
+        return Optional.ofNullable(property(key))
                 .map(value -> Arrays.stream(value.split(","))
                         .map(String::trim)
                         .toArray(String[]::new))
@@ -216,11 +273,11 @@ public class ConfigFactory {
     }
 
     private static boolean getBooleanProperty(String key, boolean defaultValue) {
-        return Optional.ofNullable(System.getProperty(key)).map(Boolean::parseBoolean).orElse(defaultValue);
+        return Optional.ofNullable(property(key)).map(Boolean::parseBoolean).orElse(defaultValue);
     }
 
     private static int getIntProperty(String key, int defaultValue) {
-        String value = System.getProperty(key);
+        String value = property(key);
         if (value == null) {
             return defaultValue;
         }
@@ -234,7 +291,7 @@ public class ConfigFactory {
 
     private static List<ConfigurationValue> getConfigurationsProperty(String key,
             List<ConfigurationValue> defaultValue) {
-        return Optional.ofNullable(System.getProperty(key))
+        return Optional.ofNullable(property(key))
                 .map(value -> Arrays.stream(value.split(","))
                         .map(String::trim)
                         .map(ConfigFactory::parseConfigurationValue)
@@ -273,8 +330,8 @@ public class ConfigFactory {
     }
 
     private static TestOpsExternalLinkType getExternalLinkProperty(String typeKey, String linkKey, TestOpsExternalLinkType defaultValue) {
-        String typeValue = System.getProperty(typeKey);
-        String linkValue = System.getProperty(linkKey);
+        String typeValue = property(typeKey);
+        String linkValue = property(linkKey);
         
         if (typeValue == null || linkValue == null) {
             return defaultValue;
@@ -358,28 +415,7 @@ public class ConfigFactory {
             }
 
             if (testOps.has("configurations")) {
-                JSONObject configurationsObj = testOps.getJSONObject("configurations");
-
-                if (configurationsObj.has("createIfNotExists")) {
-                    qaseConfig.testops.configurations
-                            .setCreateIfNotExists(configurationsObj.getBoolean("createIfNotExists"));
-                }
-
-                if (configurationsObj.has("values")) {
-                    qaseConfig.testops.configurations.getValues().clear();
-                    JSONArray valuesArray = configurationsObj.getJSONArray("values");
-                    for (int i = 0; i < valuesArray.length(); i++) {
-                        JSONObject valueObj = valuesArray.getJSONObject(i);
-                        ConfigurationValue configValue = new ConfigurationValue();
-                        if (valueObj.has("name")) {
-                            configValue.setName(valueObj.getString("name"));
-                        }
-                        if (valueObj.has("value")) {
-                            configValue.setValue(valueObj.getString("value"));
-                        }
-                        qaseConfig.testops.configurations.getValues().add(configValue);
-                    }
-                }
+                applyJsonConfigurations(qaseConfig, testOps.getJSONObject("configurations"));
             }
 
             if (testOps.has("run")) {
@@ -399,6 +435,20 @@ public class ConfigFactory {
 
                 if (run.has("complete")) {
                     qaseConfig.testops.run.complete = run.getBoolean("complete");
+                }
+
+                if (run.has("tags")) {
+                    JSONArray tagsArray = run.getJSONArray("tags");
+                    String[] tags = new String[tagsArray.length()];
+                    for (int i = 0; i < tagsArray.length(); i++) {
+                        tags[i] = tagsArray.getString(i);
+                    }
+                    qaseConfig.testops.run.tags = tags;
+                }
+
+                // The documented location; `testops.configurations` is kept for existing configs.
+                if (run.has("configurations")) {
+                    applyJsonConfigurations(qaseConfig, run.getJSONObject("configurations"));
                 }
 
                 if (run.has("externalLink")) {
@@ -472,6 +522,29 @@ public class ConfigFactory {
                         qaseConfig.report.connection.local.path = local.getString("path");
                     }
                 }
+            }
+        }
+    }
+
+    private static void applyJsonConfigurations(QaseConfig qaseConfig, JSONObject configurationsObj) {
+        if (configurationsObj.has("createIfNotExists")) {
+            qaseConfig.testops.configurations
+                    .setCreateIfNotExists(configurationsObj.getBoolean("createIfNotExists"));
+        }
+
+        if (configurationsObj.has("values")) {
+            qaseConfig.testops.configurations.getValues().clear();
+            JSONArray valuesArray = configurationsObj.getJSONArray("values");
+            for (int i = 0; i < valuesArray.length(); i++) {
+                JSONObject valueObj = valuesArray.getJSONObject(i);
+                ConfigurationValue configValue = new ConfigurationValue();
+                if (valueObj.has("name")) {
+                    configValue.setName(valueObj.getString("name"));
+                }
+                if (valueObj.has("value")) {
+                    configValue.setValue(valueObj.getString("value"));
+                }
+                qaseConfig.testops.configurations.getValues().add(configValue);
             }
         }
     }

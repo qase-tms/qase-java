@@ -24,6 +24,9 @@ Qase Java Reporters can be configured in multiple ways:
 
 - using a config file `qase.config.json`
 - using environment variables
+- using JVM system properties: either the environment variable name (`-DQASE_TESTOPS_PROJECT=DEMO`) or the config file key prefixed with `qase.` (`-Dqase.testops.project=DEMO`)
+
+Environment variables override the config file, and system properties override both.
 
 All configuration options are listed in the table below:
 
@@ -46,7 +49,6 @@ All configuration options are listed in the table below:
 | Token for [API access](https://developers.qase.io/#authentication)                                                         | `testops.api.token`        | `QASE_TESTOPS_API_TOKEN`        | `QASE_TESTOPS_API_TOKEN`        | undefined                               | Yes      | Any string                 |
 | Qase API host. `qase.io` is the US cluster; set `eu.qase.io` if your workspace is on the EU cluster (you open Qase at `app-eu.qase.io`). For enterprise users, specify address: `example.qase.io`                                          | `testops.api.host`         | `QASE_TESTOPS_API_HOST`         | `QASE_TESTOPS_API_HOST`         | `qase.io`                               | Yes, on the EU cluster | Any string                 |
 | HTTP connect/read/write timeout in seconds (0 = OkHttp default 10s)                                                        | `testops.api.timeoutSeconds` | `QASE_TESTOPS_API_TIMEOUT_SECONDS` | `QASE_TESTOPS_API_TIMEOUT_SECONDS` | `0`                                | No       | Any non-negative integer   |
-| Qase enterprise environment                                                                                                | `testops.api.enterprise`   | `QASE_TESTOPS_API_ENTERPRISE`   | `QASE_TESTOPS_API_ENTERPRISE`   | `False`                                 | No       | `True`, `False`            |
 | Code of your project, which you can take from the URL: `https://app.qase.io/project/DEMOTR` - `DEMOTR` is the project code | `testops.project`          | `QASE_TESTOPS_PROJECT`          | `QASE_TESTOPS_PROJECT`          | undefined                               | Yes      | Any string                 |
 | Qase test run ID                                                                                                           | `testops.run.id`           | `QASE_TESTOPS_RUN_ID`           | `QASE_TESTOPS_RUN_ID`           | undefined                               | No       | Any integer                |
 | Qase test run title                                                                                                        | `testops.run.title`        | `QASE_TESTOPS_RUN_TITLE`        | `QASE_TESTOPS_RUN_TITLE`        | `Automated run <Current date and time>` | No       | Any string                 |

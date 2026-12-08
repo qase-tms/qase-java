@@ -149,7 +149,8 @@ class TempFileAttachmentTest {
         assertFalse(capturedFiles.isEmpty(), "Captured file list must not be empty");
         File capturedFile = capturedFiles.get(0);
 
-        String capturedParent = capturedFile.getParentFile().getCanonicalPath();
+        // The file sits in its own staging directory so that it keeps the original name.
+        String capturedParent = capturedFile.getParentFile().getParentFile().getCanonicalPath();
         assertEquals(normalizedTmpDir, capturedParent,
                 "Temp file must be created in java.io.tmpdir, not user.dir. Got: " + capturedParent);
     }

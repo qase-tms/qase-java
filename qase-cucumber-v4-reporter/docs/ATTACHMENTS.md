@@ -203,6 +203,17 @@ public class Hooks {
 
 ---
 
+## Cucumber's Own Attachments
+
+Attachments and logs added through Cucumber's `Scenario` object are reported too, so existing hooks work without changes:
+
+| Cucumber call | In Qase |
+|---|---|
+| `scenario.embed(byte[] data, String mimeType, String name)` | An attachment, on the running step or on the test case from a hook |
+| `scenario.write(String text)` | A `log.txt` text attachment |
+
+---
+
 ## Method Reference
 
 All methods are static on the `Qase` class. Import: `io.qase.cucumber4.Qase`

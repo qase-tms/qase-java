@@ -283,12 +283,16 @@ public class ApiClientV2 implements ApiClient {
         return sanitized;
     }
 
-    private ResultStep convertStepResult(StepResult step) {
+    ResultStep convertStepResult(StepResult step) {
         ResultStepData data = new ResultStepData()
                 .action(step.data.action);
 
         if (step.data.inputData != null) {
             data.inputData(step.data.inputData);
+        }
+
+        if (step.data.expectedResult != null) {
+            data.expectedResult(step.data.expectedResult);
         }
 
         List<String> attachments = this.apiClientV1.uploadAttachments(step.attachments);
@@ -299,6 +303,9 @@ public class ApiClientV2 implements ApiClient {
                 .endTime(step.execution.endTime / 1000.0)
                 .duration(step.execution.duration)
                 .attachments(attachments);
+        if (step.throwable != null) {
+            execution.comment(step.throwable.toString());
+        }
         List<Object> steps = step.steps.stream()
                 .map(this::convertStepResult).collect(Collectors.toList());
 
