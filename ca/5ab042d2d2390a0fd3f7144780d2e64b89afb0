@@ -1,0 +1,74 @@
+qase-junit4-reporter/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 8
+qase-api-v2-client/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 9
+qase-cucumber-v4-reporter/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 8
+qase-java-commons/src/test/java/io/qase/commons/reporters/TestopsReporterFailedBatchTest.java
+  s_fddcf13d01ddf1::t_e52de8ca7f2630 73-88
+qase-api-client/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 8
+qase-java-commons/src/main/java/io/qase/commons/reporters/TestopsReporter.java
+  s_fddcf13d01ddf1::t_259be7cb7bbd26 235-237,240
+qase-java-commons/src/main/java/io/qase/commons/config/QaseConfig.java
+  s_fddcf13d01ddf1::t_46364dc7c5bed4 4,8,43,52,100,104-108
+qase-java-commons/src/test/java/io/qase/commons/aspects/StepsAspectsTitleTest.java
+  s_fddcf13d01ddf1::t_f5eb11ce984b91 1-61
+qase-java-commons/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 9
+qase-java-commons/src/test/java/io/qase/commons/config/QaseConfigTokenMaskingTest.java
+  s_fddcf13d01ddf1::t_1104e2f465dfad 1-40
+qase-java-commons/src/main/java/io/qase/commons/writers/FileWriter.java
+  s_fddcf13d01ddf1::t_46364dc7c5bed4 118,149,155
+qase-java-commons/src/main/java/io/qase/commons/Methods.java
+  s_fddcf13d01ddf1::t_ab53a7c41d24f4 31-33,49-51,70,75-77,96-99,106,112,114
+  s_fddcf13d01ddf1::t_0ad948e49dd036 30,44,48,74,107-111,113
+qase-cucumber-v5-reporter/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 8
+qase-junit5-reporter/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 8
+qase-java-commons/src/main/java/io/qase/commons/aspects/StepsAspects.java
+  s_fddcf13d01ddf1::t_e13ae1078e54a9 76
+  s_fddcf13d01ddf1::t_eb571ab4d6dd77 65-68
+  s_fddcf13d01ddf1::t_fe5651ecbc5c0e 75
+pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 10
+qase-testng-reporter/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 8
+qase-java-commons/src/test/java/io/qase/commons/utils/CucumberUtilsFieldsTest.java
+  s_fddcf13d01ddf1::t_75d520b7d4a7f5 1-62
+changelog.md
+  s_fddcf13d01ddf1::t_131a975a0afeae 1-12
+qase-cucumber-v7-reporter/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 8
+qase-java-commons/src/test/java/io/qase/commons/reporters/CoreReporterFactoryHostInfoTest.java
+  s_fddcf13d01ddf1::t_61574f86fb44a1 1-41
+qase-java-commons/src/main/java/io/qase/commons/reporters/CoreReporterFactory.java
+  s_fddcf13d01ddf1::t_437b4e52daba4c 53,55-56
+  s_fddcf13d01ddf1::t_46364dc7c5bed4 4,10,39-45,52,54
+qase-cucumber-v6-reporter/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 8
+qase-java-commons/src/test/java/io/qase/commons/MethodsNoCaseTest.java
+  s_fddcf13d01ddf1::t_01040c55d4b717 1-43
+qase-cucumber-v3-reporter/pom.xml
+  s_fddcf13d01ddf1::t_131a975a0afeae 8
+qase-java-commons/src/main/java/io/qase/commons/utils/CucumberUtils.java
+  s_fddcf13d01ddf1::t_46364dc7c5bed4 4-6,97,102-118
+  s_fddcf13d01ddf1::t_fc91fe7eb9fb66 119-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ca5ab042d2d2390a0fd3f7144780d2e64b89afb0",
+  "prompts": {},
+  "sessions": {
+    "s_fddcf13d01ddf1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3dd878e5-d485-4360-8b1a-ceeb62f86377",
+        "model": "unknown"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
