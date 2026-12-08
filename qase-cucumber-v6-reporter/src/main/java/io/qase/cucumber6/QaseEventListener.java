@@ -1,15 +1,12 @@
 package io.qase.cucumber6;
 
 import io.cucumber.messages.Messages.GherkinDocument.Feature.Scenario;
-import io.cucumber.messages.Messages.GherkinDocument.Feature.Step;
 import io.cucumber.messages.Messages.GherkinDocument.Feature.Scenario.Examples;
 import io.cucumber.messages.Messages.GherkinDocument.Feature.TableRow;
-import io.cucumber.messages.Messages.GherkinDocument.Feature.TableRow.TableCell;
 import io.cucumber.plugin.event.*;
 import io.qase.commons.CasesStorage;
 import io.qase.commons.StepStorage;
 import io.qase.commons.cucumber.AbstractCucumberEventListener;
-import io.qase.commons.models.domain.StepResult;
 import io.qase.commons.models.domain.StepResultStatus;
 import io.qase.commons.models.domain.TestResult;
 import io.qase.commons.models.domain.TestResultStatus;
@@ -44,6 +41,8 @@ public class QaseEventListener extends AbstractCucumberEventListener
         publisher.registerHandlerFor(TestRunFinished.class, e -> onTestRunFinished());
         publisher.registerHandlerFor(TestStepStarted.class, e -> onTestStepStarted(e.getTestStep() instanceof PickleStepTestStep));
         publisher.registerHandlerFor(TestStepFinished.class, this::testStepFinished);
+        publisher.registerHandlerFor(EmbedEvent.class, e -> onEmbed(e.getData(), e.getMediaType(), e.getName()));
+        publisher.registerHandlerFor(WriteEvent.class, e -> onWrite(e.getText()));
     }
 
     private void scenarioRead(TestSourceRead event) {
@@ -56,15 +55,18 @@ public class QaseEventListener extends AbstractCucumberEventListener
             String stepText = CucumberUtils.formatStepText(step.getStep().getKeyword(), step.getStep().getText());
             StepResultStatus stepStatus = convertStepStatus(testStepFinished.getResult().getStatus());
 
-            // v6-specific: process data table before calling base handler (base calls stopStep at end)
-            StepResult stepResult = StepStorage.getCurrentStep();
-            Step cucumberStep = getCucumberStep(currentFeatureFile.get(), step.getStep().getLine());
-            if (cucumberStep != null && !cucumberStep.getDataTable().getRowsList().isEmpty()) {
-                stepResult.data.inputData = CucumberUtils
-                        .formatTable(convertTableRowsToLists(cucumberStep.getDataTable().getRowsList()));
+            // The pickle step carries the argument with Scenario Outline placeholders already substituted.
+            StepArgument argument = step.getStep().getArgument();
+            if (argument instanceof DataTableArgument) {
+                List<List<String>> cells = ((DataTableArgument) argument).cells();
+                if (!cells.isEmpty()) {
+                    StepStorage.getCurrentStep().data.inputData = CucumberUtils.formatTable(cells);
+                }
+            } else if (argument instanceof DocStringArgument) {
+                StepStorage.getCurrentStep().data.inputData = ((DocStringArgument) argument).getContent();
             }
 
-            onTestStepFinished(true, stepText, stepStatus);
+            onTestStepFinished(true, stepText, stepStatus, testStepFinished.getResult().getError());
         }
     }
 
@@ -162,23 +164,5 @@ public class QaseEventListener extends AbstractCucumberEventListener
         });
 
         return parameters;
-    }
-
-    private Step getCucumberStep(final URI uri, final int stepLine) {
-        return scenarioStorage.getStep(uri, stepLine);
-    }
-
-    private List<List<String>> convertTableRowsToLists(List<TableRow> rows) {
-        List<List<String>> result = new ArrayList<>();
-
-        for (TableRow row : rows) {
-            List<String> rowValues = new ArrayList<>();
-            for (TableCell cell : row.getCellsList()) {
-                rowValues.add(cell.getValue());
-            }
-            result.add(rowValues);
-        }
-
-        return result;
     }
 }

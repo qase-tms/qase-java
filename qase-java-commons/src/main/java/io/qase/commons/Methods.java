@@ -2,6 +2,7 @@ package io.qase.commons;
 
 import io.qase.commons.logger.Logger;
 import io.qase.commons.models.domain.Attachment;
+import io.qase.commons.utils.AttachmentStaging;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -12,11 +13,6 @@ import java.util.stream.Collectors;
 
 public class Methods {
     private static final Logger logger = Logger.getInstance();
-
-    private static String sanitizeForFileName(String fileName) {
-        if (fileName == null) return "unknown";
-        return fileName.replaceAll("[^a-zA-Z0-9._-]", "_");
-    }
 
     public static void addComment(String message) {
         if (!CasesStorage.isCaseInProgress()) {
@@ -55,8 +51,7 @@ public class Methods {
         attachment.sizeBytes = content.length();
 
         try {
-            File tempFile = File.createTempFile("qase-attachment-", "-" + sanitizeForFileName(fileName));
-            tempFile.deleteOnExit();
+            File tempFile = AttachmentStaging.createFile(fileName);
             try (java.io.FileWriter fw = new java.io.FileWriter(tempFile)) {
                 fw.write(content);
             }
@@ -81,8 +76,7 @@ public class Methods {
         attachment.sizeBytes = content.length;
 
         try {
-            File tempFile = File.createTempFile("qase-attachment-", "-" + sanitizeForFileName(fileName));
-            tempFile.deleteOnExit();
+            File tempFile = AttachmentStaging.createFile(fileName);
             try (FileOutputStream fos = new FileOutputStream(tempFile)) {
                 fos.write(content);
             }

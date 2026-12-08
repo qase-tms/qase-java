@@ -247,6 +247,24 @@ class TestopsReporterTest {
     }
 
     @Test
+    void testStatusFilteringIgnoresCase() throws QaseException {
+        reporter.testRunId = 789L;
+        configMock.testops.statusFilter = new ArrayList<>();
+        configMock.testops.statusFilter.add("skipped");
+        configMock.testops.batch.size = 10;
+
+        TestResult passedResult = createTestResultWithStatus("PASSED");
+        TestResult skippedResult = createTestResultWithStatus("SKIPPED");
+
+        reporter.addResult(passedResult);
+        reporter.addResult(skippedResult);
+
+        List<TestResult> results = reporter.getResults();
+        assertEquals(1, results.size());
+        assertTrue(results.contains(passedResult));
+    }
+
+    @Test
     void testStatusFilteringWithEmptyFilter() throws QaseException {
         reporter.testRunId = 789L;
         

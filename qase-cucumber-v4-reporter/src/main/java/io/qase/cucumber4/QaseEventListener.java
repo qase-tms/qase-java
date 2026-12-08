@@ -9,6 +9,7 @@ import gherkin.ast.ScenarioDefinition;
 import gherkin.ast.ScenarioOutline;
 import gherkin.ast.TableRow;
 import gherkin.pickles.PickleCell;
+import gherkin.pickles.PickleString;
 import gherkin.pickles.PickleTable;
 import gherkin.pickles.PickleTag;
 import io.qase.commons.CasesStorage;
@@ -46,6 +47,9 @@ public class QaseEventListener extends AbstractCucumberEventListener
         // v4: public field access for testStep
         publisher.registerHandlerFor(TestStepStarted.class, e -> onTestStepStarted(e.testStep instanceof PickleStepTestStep));
         publisher.registerHandlerFor(TestStepFinished.class, this::testStepFinished);
+        // v4: public fields
+        publisher.registerHandlerFor(EmbedEvent.class, e -> onEmbed(e.data, e.mimeType, e.name));
+        publisher.registerHandlerFor(WriteEvent.class, e -> onWrite(e.text));
     }
 
     private void scenarioRead(TestSourceRead event) {
@@ -65,7 +69,11 @@ public class QaseEventListener extends AbstractCucumberEventListener
             if (!dataTable.isEmpty()) {
                 StepStorage.getCurrentStep().data.inputData = CucumberUtils.formatTable(dataTable);
             }
-            onTestStepFinished(true, stepText, stepStatus);
+            String docString = getDocString(step);
+            if (docString != null) {
+                StepStorage.getCurrentStep().data.inputData = docString;
+            }
+            onTestStepFinished(true, stepText, stepStatus, testStepFinished.result.getError());
         }
     }
 
@@ -167,5 +175,14 @@ public class QaseEventListener extends AbstractCucumberEventListener
             }
         }
         return Collections.emptyList();
+    }
+
+    private static String getDocString(PickleStepTestStep step) {
+        for (gherkin.pickles.Argument argument : step.getStepArgument()) {
+            if (argument instanceof PickleString) {
+                return ((PickleString) argument).getContent();
+            }
+        }
+        return null;
     }
 }

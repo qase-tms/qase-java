@@ -10,9 +10,11 @@ import gherkin.ast.ScenarioDefinition;
 import gherkin.ast.ScenarioOutline;
 import gherkin.ast.TableRow;
 import gherkin.pickles.PickleCell;
+import gherkin.pickles.PickleString;
 import gherkin.pickles.PickleTable;
 import gherkin.pickles.PickleTag;
 import io.qase.commons.CasesStorage;
+import io.qase.commons.Methods;
 import io.qase.commons.StepStorage;
 import io.qase.commons.models.domain.*;
 import io.qase.commons.reporters.CoreReporterFactory;
@@ -50,6 +52,17 @@ public class QaseEventListener implements Formatter {
         publisher.registerHandlerFor(TestRunFinished.class, this::testRunFinished);
         publisher.registerHandlerFor(TestStepStarted.class, this::testStepStarted);
         publisher.registerHandlerFor(TestStepFinished.class, this::testStepFinished);
+        // v3: an embedding has no name.
+        publisher.registerHandlerFor(EmbedEvent.class, e -> {
+            if (e.data != null) {
+                Methods.addAttachment(CucumberUtils.attachmentName(null, e.mimeType), e.data, e.mimeType);
+            }
+        });
+        publisher.registerHandlerFor(WriteEvent.class, e -> {
+            if (e.text != null) {
+                Methods.addAttachment("log.txt", e.text, "text/plain");
+            }
+        });
     }
 
     private void scenarioRead(TestSourceRead event) {
@@ -80,7 +93,12 @@ public class QaseEventListener implements Formatter {
             if (!dataTable.isEmpty()) {
                 stepResult.data.inputData = CucumberUtils.formatTable(dataTable);
             }
+            String docString = getDocString(step);
+            if (docString != null) {
+                stepResult.data.inputData = docString;
+            }
             stepResult.execution.status = this.convertStepStatus(testStepFinished.result.getStatus());
+            stepResult.throwable = testStepFinished.result.getError();
             StepStorage.stopStep();
         }
     }
@@ -200,5 +218,14 @@ public class QaseEventListener implements Formatter {
             }
         }
         return Collections.emptyList();
+    }
+
+    private static String getDocString(PickleStepTestStep step) {
+        for (gherkin.pickles.Argument argument : step.getStepArgument()) {
+            if (argument instanceof PickleString) {
+                return ((PickleString) argument).getContent();
+            }
+        }
+        return null;
     }
 }

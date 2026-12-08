@@ -172,5 +172,37 @@ public final class CucumberUtils {
     public static String formatStepText(String keyword, String text) {
         return keyword.trim() + " " + text;
     }
+
+    private static final Map<String, String> EXTENSIONS = new HashMap<>();
+
+    static {
+        EXTENSIONS.put("image/png", "png");
+        EXTENSIONS.put("image/jpeg", "jpg");
+        EXTENSIONS.put("image/gif", "gif");
+        EXTENSIONS.put("image/svg+xml", "svg");
+        EXTENSIONS.put("image/webp", "webp");
+        EXTENSIONS.put("text/plain", "txt");
+        EXTENSIONS.put("text/html", "html");
+        EXTENSIONS.put("text/csv", "csv");
+        EXTENSIONS.put("text/xml", "xml");
+        EXTENSIONS.put("application/xml", "xml");
+        EXTENSIONS.put("application/json", "json");
+        EXTENSIONS.put("application/pdf", "pdf");
+        EXTENSIONS.put("video/mp4", "mp4");
+        EXTENSIONS.put("video/webm", "webm");
+    }
+
+    /**
+     * Name for an attachment from {@code scenario.attach}. Cucumber's name is optional, and
+     * Qase infers the file type from the extension, so a nameless attachment gets one from its media type.
+     */
+    public static String attachmentName(String name, String mediaType) {
+        if (name != null && !name.trim().isEmpty()) {
+            return name;
+        }
+        String type = mediaType == null ? "" : mediaType.split(";")[0].trim().toLowerCase(Locale.ROOT);
+        String extension = EXTENSIONS.get(type);
+        return extension == null ? "attachment" : "attachment." + extension;
+    }
 }
 

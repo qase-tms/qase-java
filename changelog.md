@@ -1,3 +1,21 @@
+# qase-java 4.1.69
+
+## What's new
+
+- `@Step` takes an optional `expectedResult` and `data` (input data). Both are sent to Qase and support the same `{parameter}` placeholders as the title.
+- The error of a failed step is sent as the step comment, for `@Step` methods and Cucumber steps.
+- Cucumber: `scenario.attach(...)` / `scenario.embed(...)` are reported as attachments (on the running step, or on the test case from a hook), and `scenario.log(...)` / `scenario.write(...)` as a `log.txt` attachment.
+- Cucumber: doc string step arguments are sent as the step's input data.
+
+## Bug fixes
+
+- Attachments added from content (`Qase.attach(name, content, type)`) were uploaded under a temporary file name such as `qase-attachment-8213...-report.html`. They now keep the given name; characters other than letters, digits, `.`, `_` and `-` are replaced with `_`, as before.
+- `-Dqase.*` system properties shown in the reporter docs (`-Dqase.testops.project=DEMO`) were ignored; only `-DQASE_*` worked. Both forms now work, and `QASE_*` wins if both are set.
+- `testops.run.tags` and `testops.run.configurations` in `qase.config.json` were ignored. `testops.configurations` keeps working.
+- `testops.statusFilter` values are now matched case-insensitively (`"skipped"` works like `"SKIPPED"`).
+- Cucumber v6/v7: a data table in a `Scenario Outline` step showed the raw `<placeholder>` names. It now shows the values from `Examples`.
+- TestNG: an attempt re-run by a retry analyzer reached Qase as `skipped`. It is now reported as `failed` or `invalid`, like any other failure, so the attempt history shows that the test failed before it passed.
+
 # qase-java 4.1.68
 
 ## Bug fixes
