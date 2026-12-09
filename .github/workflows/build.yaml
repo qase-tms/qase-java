@@ -46,6 +46,24 @@ jobs:
           - framework: cucumber5
             example-dir: examples/cucumber5/cucumber5-maven
             expected-file: expected/cucumber5-examples.yaml
+          # Latest framework releases, to catch API changes before users report them.
+          - framework: junit5 on JUnit 5.14
+            example-dir: examples/junit5/junit5-maven
+            expected-file: expected/junit5-examples.yaml
+            versions: -Djunit.version=5.14.5
+          - framework: junit5 on JUnit 6.1
+            example-dir: examples/junit5/junit5-maven
+            expected-file: expected/junit5-examples.yaml
+            versions: -Djunit.version=6.1.3
+          - framework: testng on TestNG 7.12
+            example-dir: examples/testng/testng-maven
+            expected-file: expected/testng-examples.yaml
+            versions: -Dtestng.version=7.12.0
+          - framework: cucumber7 on Cucumber 7.34
+            example-dir: examples/cucumber7/cucumber7-maven-junit5
+            expected-file: expected/cucumber7-examples.yaml
+            # Cucumber 7.34 needs JUnit Platform 5.13 or later.
+            versions: -Dcucumber.version=7.34.9 -Djunit.version=6.1.3
     steps:
       - uses: actions/checkout@v4
 
@@ -72,8 +90,10 @@ jobs:
 
       - name: Validate ${{ matrix.framework }} reporter
         run: |
+          # The examples pin a released reporter; validate the one just built instead.
+          VERSION=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
           cd ${{ matrix.example-dir }}
-          QASE_MODE=report mvn -B test || true
+          QASE_MODE=report mvn -B test -Dqase.version="$VERSION" ${{ matrix.versions }} || true
 
           reporters-validator validate \
             --report-dir ${{ github.workspace }}/${{ matrix.example-dir }}/build/report \

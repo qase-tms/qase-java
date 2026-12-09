@@ -33,7 +33,7 @@ Attach one or more files from your filesystem:
 package com.example.steps;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.en.Then;
+import cucumber.api.java.en.Then;
 
 public class AttachmentSteps {
     @Then("I save the test evidence")
@@ -67,7 +67,7 @@ Attach text data such as logs or configuration:
 package com.example.steps;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.en.Then;
+import cucumber.api.java.en.Then;
 
 public class LogSteps {
     @Then("I capture the test log")
@@ -89,7 +89,7 @@ Attach binary data such as screenshots or PDFs:
 package com.example.steps;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.en.Then;
+import cucumber.api.java.en.Then;
 
 public class ScreenshotSteps {
     @Then("I capture a screenshot")
@@ -113,7 +113,7 @@ Attach JSON responses or structured data:
 package com.example.steps;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.en.Then;
+import cucumber.api.java.en.Then;
 
 public class ApiSteps {
     @Then("I capture the API response")
@@ -137,9 +137,9 @@ In Cucumber, each Given/When/Then step is automatically reported as a test step.
 package com.example.steps;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
-import io.cucumber.java.en.Then;
+import cucumber.api.java.en.Given;
+import cucumber.api.java.en.When;
+import cucumber.api.java.en.Then;
 
 public class CheckoutSteps {
     @Given("the user is on the product page")
@@ -182,8 +182,8 @@ Attachments called in `@Before` or `@After` hooks go to the test case, not a spe
 package com.example.hooks;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.After;
-import io.cucumber.java.Scenario;
+import cucumber.api.java.After;
+import cucumber.api.Scenario;
 
 public class Hooks {
     @After
@@ -259,7 +259,7 @@ Capture screenshots in step definitions to document test state:
 package com.example.steps;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.en.Then;
+import cucumber.api.java.en.Then;
 
 public class VerificationSteps {
     @Then("the page displays the expected content")
@@ -283,8 +283,8 @@ Attach logs in `@After` hooks to capture test execution details:
 package com.example.hooks;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.After;
-import io.cucumber.java.Scenario;
+import cucumber.api.java.After;
+import cucumber.api.Scenario;
 
 public class Hooks {
     @After
@@ -308,7 +308,7 @@ Attach API responses in Then steps to document verification data:
 package com.example.steps;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.en.Then;
+import cucumber.api.java.en.Then;
 
 public class ApiSteps {
     @Then("the API returns the expected response")
@@ -332,7 +332,7 @@ Generate and attach HTML reports for rich test documentation:
 package com.example.steps;
 
 import io.qase.cucumber3.Qase;
-import io.cucumber.java.en.Then;
+import cucumber.api.java.en.Then;
 
 public class ReportSteps {
     @Then("I generate the test report")

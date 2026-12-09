@@ -12,7 +12,7 @@ The Qase Cucumber 3 Reporter enables seamless integration between your Cucumber 
 - Report test results with rich metadata (fields, attachments, steps)
 - Support for parameterized scenarios
 - Flexible configuration (file, environment variables, system properties)
-- Real-time reporting with batched uploads
+- Results uploaded in batches while tests run (every `batch.size` results, the rest at the end)
 
 ## Installation
 
@@ -24,7 +24,7 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>io.qase</groupId>
     <artifactId>qase-cucumber-v3-reporter</artifactId>
-    <version>4.1.34</version>
+    <version>4.1.69</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -34,7 +34,7 @@ Add the following dependency to your `pom.xml`:
 Add the following to your `build.gradle`:
 
 ```groovy
-testImplementation 'io.qase:qase-cucumber-v3-reporter:4.1.34'
+testImplementation 'io.qase:qase-cucumber-v3-reporter:4.1.69'
 ```
 
 > **Note:** The reporter requires AspectJ weaver for step functionality. See the [examples directory](../examples/cucumber3/) for complete Maven and Gradle setup including Cucumber runner and AspectJ configuration.
@@ -58,7 +58,21 @@ testImplementation 'io.qase:qase-cucumber-v3-reporter:4.1.34'
 
 If your workspace is on the EU cluster (you open Qase at `app-eu.qase.io`), set `host` to `eu.qase.io`. The default, `qase.io`, is the US cluster.
 
-**2. Add Qase ID to your scenario:**
+**2. Register the reporter as a Cucumber plugin** (without it, scenarios run but nothing is reported):
+
+```java
+@CucumberOptions(
+        features = "src/test/resources/features",
+        glue = "com.example",
+        plugin = {"io.qase.cucumber3.QaseEventListener"}
+)
+public class CucumberTest extends AbstractTestNGCucumberTests {
+}
+```
+
+Use `cucumber.api.CucumberOptions` (or the JUnit runner's `CucumberOptions`).
+
+**3. Add Qase ID to your scenario:**
 
 ```gherkin
 Feature: Login
@@ -70,7 +84,7 @@ Feature: Login
     Then the user is redirected to the dashboard
 ```
 
-**3. Run your tests:**
+**4. Run your tests:**
 
 ```bash
 mvn clean test
@@ -124,7 +138,7 @@ The reporter is configured via (in order of priority):
 }
 ```
 
-> **Full configuration reference:** See [qase-java-commons](../qase-java-commons/README.md#configuration) for all available options including logging, status mapping, execution plans, and more.
+> **Full configuration reference:** See [qase-java-commons](../qase-java-commons/README.md#configuration) for all available options, including logging, batching, status filtering and test plans.
 
 ## Usage
 
@@ -147,7 +161,7 @@ Enhance your scenarios with additional information:
 ```gherkin
 @QaseId=1
 @QaseTitle=Verify_user_authentication
-@QaseFields:{"priority":"high","layer":"api"}
+@QaseFields={"priority":"high","layer":"api"}
 Scenario: User login
   Given the user is on the login page
   When the user enters valid credentials
@@ -174,7 +188,10 @@ Scenario: Not tracked in Qase
 | FAILED (other) | invalid | Step failed due to non-assertion error (`NullPointerException`, `RuntimeException`, etc.) |
 | SKIPPED | skipped | Scenario was skipped |
 | PENDING | skipped | Step definition is pending |
-| UNDEFINED | invalid | Step definition is missing |
+| UNDEFINED | skipped | Step definition is missing |
+| AMBIGUOUS | skipped | More than one step definition matches |
+
+Steps that did not run (pending, undefined, ambiguous, or after a failed step) are reported as `blocked`.
 
 > For more usage examples, see the [Usage Guide](docs/usage.md).
 

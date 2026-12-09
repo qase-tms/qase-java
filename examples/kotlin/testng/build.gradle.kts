@@ -22,7 +22,7 @@ tasks.withType<JavaCompile>().configureEach {
 dependencies {
     testImplementation(kotlin("test"))
     testImplementation("org.testng:testng:7.5.1")
-    testImplementation("io.qase:qase-testng-reporter:4.1.38")
+    testImplementation("io.qase:qase-testng-reporter:4.1.69")
     "aspectConfig"("org.aspectj:aspectjweaver:1.9.22")
 }
 

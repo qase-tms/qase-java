@@ -157,7 +157,7 @@
 
 - Updated API clients to the latest specification
 
-# qase-java 4.1.47
+# qase-java 4.1.46
 
 ## Bug fixes
 
@@ -214,7 +214,7 @@ Unified HostData model to align field names across all Qase reporter languages:
 
 - Added per-batch upload progress logging at INFO level — each batch reports file count, bytes, elapsed time, and retry count
 - Added run-completion upload summary at INFO level — total results, attachments, bytes, upload time, and failed batch count
-- Added parallel attachment batch upload via configurable thread pool (`batch.threads` in `qase.config.json`, default: 1)
+- Added parallel attachment batch upload via configurable thread pool (`testops.batch.uploadThreads` in `qase.config.json` or `QASE_TESTOPS_BATCH_UPLOAD_THREADS`, default: 4)
 - Added disk-backed attachment staging — large `contentBytes` are written to temp files and released from memory immediately
 - Added dynamic upload timeout — scales with total attachment size (1 MB/s baseline) instead of fixed timeout
 - Added batch error isolation — a single failed batch no longer aborts the entire upload, other batches continue

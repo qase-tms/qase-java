@@ -13,7 +13,7 @@ The Qase TestNG Reporter enables seamless integration between your TestNG tests 
 - Assign tags to test cases via `@QaseTags` annotation
 - Support for parameterized tests
 - Flexible configuration (file, environment variables, system properties)
-- Real-time reporting with batched uploads
+- Results uploaded in batches while tests run (every `batch.size` results, the rest at the end)
 
 ## Installation
 
@@ -25,7 +25,7 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>io.qase</groupId>
     <artifactId>qase-testng-reporter</artifactId>
-    <version>4.1.34</version>
+    <version>4.1.69</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -35,7 +35,7 @@ Add the following dependency to your `pom.xml`:
 Add the following to your `build.gradle`:
 
 ```groovy
-testImplementation 'io.qase:qase-testng-reporter:4.1.34'
+testImplementation 'io.qase:qase-testng-reporter:4.1.69'
 ```
 
 > **Note:** The reporter requires AspectJ weaver for step functionality. See the [examples directory](../examples/testng/) for complete Maven and Gradle setup including AspectJ configuration.
@@ -133,7 +133,7 @@ The reporter is configured via (in order of priority):
 }
 ```
 
-> **Full configuration reference:** See [qase-java-commons](../qase-java-commons/README.md#configuration) for all available options including logging, status mapping, execution plans, and more.
+> **Full configuration reference:** See [qase-java-commons](../qase-java-commons/README.md#configuration) for all available options, including logging, batching, status filtering and test plans.
 
 ## Usage
 
@@ -157,7 +157,10 @@ Enhance your tests with additional information:
 @Test
 @QaseId(1)
 @QaseTitle("Verify user authentication")
-@QaseFields({"priority:high", "layer:api"})
+@QaseFields({
+    @Field(name = "priority", value = "high"),
+    @Field(name = "layer", value = "api")
+})
 @QaseSuite("Authentication")
 public void testAuth() {
     Qase.comment("Testing auth with valid credentials");

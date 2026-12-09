@@ -13,7 +13,7 @@ The Qase JUnit 5 Reporter enables seamless integration between your JUnit 5 test
 - Assign tags to test cases via `@QaseTags` annotation
 - Support for parameterized tests
 - Flexible configuration (file, environment variables, system properties)
-- Real-time reporting with batched uploads
+- Results uploaded in batches while tests run (every `batch.size` results, the rest at the end)
 
 ## Installation
 
@@ -25,7 +25,7 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>io.qase</groupId>
     <artifactId>qase-junit5-reporter</artifactId>
-    <version>4.1.34</version>
+    <version>4.1.69</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -35,7 +35,7 @@ Add the following dependency to your `pom.xml`:
 Add the following to your `build.gradle`:
 
 ```groovy
-testImplementation 'io.qase:qase-junit5-reporter:4.1.34'
+testImplementation 'io.qase:qase-junit5-reporter:4.1.69'
 ```
 
 > **Note:** The reporter requires AspectJ weaver for step functionality and `junit.jupiter.extensions.autodetection.enabled = true`. See the [examples directory](../examples/junit5/) for complete Maven and Gradle setup.
@@ -133,7 +133,7 @@ The reporter is configured via (in order of priority):
 }
 ```
 
-> **Full configuration reference:** See [qase-java-commons](../qase-java-commons/README.md#configuration) for all available options including logging, status mapping, execution plans, and more.
+> **Full configuration reference:** See [qase-java-commons](../qase-java-commons/README.md#configuration) for all available options, including logging, batching, status filtering and test plans.
 
 ## Usage
 
@@ -157,7 +157,10 @@ Enhance your tests with additional information:
 @Test
 @QaseId(1)
 @QaseTitle("Verify user authentication")
-@QaseFields({"priority:high", "layer:api"})
+@QaseFields({
+    @Field(name = "priority", value = "high"),
+    @Field(name = "layer", value = "api")
+})
 @QaseSuite("Authentication")
 public void testAuth() {
     Qase.comment("Testing auth with valid credentials");
@@ -204,7 +207,7 @@ gradle test
 
 ## Requirements
 
-- **JUnit 5**: Version 5.0.0 or higher
+- **JUnit**: Jupiter 5.8 or higher, including JUnit 6 (JUnit 6 requires Java 17)
 - **Java**: Version 1.8 or higher
 
 ## Documentation

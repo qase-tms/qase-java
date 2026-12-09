@@ -1035,7 +1035,7 @@ project-root/
 3. For manual registration, add listener to `testng.xml`:
 ```xml
 <listeners>
-    <listener class-name="io.qase.testng.QaseTestngListener"/>
+    <listener class-name="io.qase.testng.QaseListener"/>
 </listeners>
 ```text
 4. Verify ServiceLoader mechanism is working (check for SPI files in classpath)

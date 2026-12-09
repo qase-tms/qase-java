@@ -12,11 +12,11 @@ use the corresponding reporter module instead:
 * [TestNG](https://github.com/qase-tms/qase-java/tree/main/qase-testng-reporter#readme)
 * [Junit4](https://github.com/qase-tms/qase-java/tree/main/qase-junit4-reporter#readme)
 * [Junit5](https://github.com/qase-tms/qase-java/tree/main/qase-junit5-reporter#readme)
-* [Cucumber3](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber3-reporter#readme)
-* [Cucumber4](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber4-reporter#readme)
-* [Cucumber5](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber5-reporter#readme)
-* [Cucumber6](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber6-reporter#readme)
-* [Cucumber7](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber7-reporter#readme)
+* [Cucumber3](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber-v3-reporter#readme)
+* [Cucumber4](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber-v4-reporter#readme)
+* [Cucumber5](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber-v5-reporter#readme)
+* [Cucumber6](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber-v6-reporter#readme)
+* [Cucumber7](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber-v7-reporter#readme)
 
 ## Configuration
 
@@ -38,13 +38,14 @@ All configuration options are listed in the table below:
 | Environment                                                                                                                | `environment`              | `QASE_ENVIRONMENT`              | `QASE_ENVIRONMENT`              | undefined                               | No       | Any string                 |
 | Root suite                                                                                                                 | `rootSuite`                | `QASE_ROOT_SUITE`               | `QASE_ROOT_SUITE`               | undefined                               | No       | Any string                 |
 | Enable debug logs                                                                                                          | `debug`                    | `QASE_DEBUG`                    | `QASE_DEBUG`                    | `False`                                 | No       | `True`, `False`            |
+| Map statuses before sending, `from=to` pairs: `invalid=failed,skipped=passed`                                              | `statusMapping` (object)   | `QASE_STATUS_MAPPING`           | `QASE_STATUS_MAPPING`           | undefined                               | No       | `passed`, `failed`, `skipped`, `blocked`, `invalid` |
 | **Logging configuration**                                                                                                  |                            |                                 |                                 |                                         |          |                            |
 | Enable console output                                                                                                      | `logging.console`          | `QASE_LOGGING_CONSOLE`          | `QASE_LOGGING_CONSOLE`          | `True`                                  | No       | `True`, `False`            |
 | Enable file output                                                                                                         | `logging.file`             | `QASE_LOGGING_FILE`             | `QASE_LOGGING_FILE`             | `False` (or `True` when `debug=true`)   | No       | `True`, `False`            |
 | **Qase Report configuration**                                                                                              |                            |                                 |                                 |                                         |          |                            |
 | Driver used for report mode                                                                                                | `report.driver`            | `QASE_REPORT_DRIVER`            | `QASE_REPORT_DRIVER`            | `local`                                 | No       | `local`                    |
-| Path to save the report                                                                                                    | `report.connection.path`   | `QASE_REPORT_CONNECTION_PATH`   | `QASE_REPORT_CONNECTION_PATH`   | `./build/qase-report`                   |          |                            |
-| Local report format                                                                                                        | `report.connection.format` | `QASE_REPORT_CONNECTION_FORMAT` | `QASE_REPORT_CONNECTION_FORMAT` | `json`                                  |          | `json`, `jsonp`            |
+| Path to save the report                                                                                                    | `report.connection.local.path` | `QASE_REPORT_CONNECTION_PATH`   | `QASE_REPORT_CONNECTION_PATH`   | `./build/qase-report`                   |          |                            |
+| Local report format                                                                                                        | `report.connection.local.format` | `QASE_REPORT_CONNECTION_FORMAT` | `QASE_REPORT_CONNECTION_FORMAT` | `json`                                  |          | `json`, `jsonp`            |
 | **Qase TestOps configuration**                                                                                             |                            |                                 |                                 |                                         |          |                            |
 | Token for [API access](https://developers.qase.io/#authentication)                                                         | `testops.api.token`        | `QASE_TESTOPS_API_TOKEN`        | `QASE_TESTOPS_API_TOKEN`        | undefined                               | Yes      | Any string                 |
 | Qase API host. `qase.io` is the US cluster; set `eu.qase.io` if your workspace is on the EU cluster (you open Qase at `app-eu.qase.io`). For enterprise users, specify address: `example.qase.io`                                          | `testops.api.host`         | `QASE_TESTOPS_API_HOST`         | `QASE_TESTOPS_API_HOST`         | `qase.io`                               | Yes, on the EU cluster | Any string                 |
@@ -75,7 +76,6 @@ All configuration options are listed in the table below:
   "fallback": "report",
   "debug": false,
   "environment": "local",
-  "captureLogs": false,
   "logging": {
     "console": true,
     "file": false

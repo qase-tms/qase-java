@@ -183,7 +183,7 @@ package com.example.hooks;
 
 import io.qase.cucumber4.Qase;
 import io.cucumber.java.After;
-import io.cucumber.java.Scenario;
+import cucumber.api.Scenario;
 
 public class Hooks {
     @After
@@ -282,7 +282,7 @@ package com.example.hooks;
 
 import io.qase.cucumber4.Qase;
 import io.cucumber.java.After;
-import io.cucumber.java.Scenario;
+import cucumber.api.Scenario;
 
 public class Hooks {
     @After

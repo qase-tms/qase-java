@@ -113,7 +113,7 @@ public class ActionSteps {
 }
 ```
 
-Comments are added to the test case and visible in the test result details in Qase.
+The comment belongs to the test case, not to the step, and each call replaces the previous one: in this example only "Found ... results" reaches Qase. Build one message if you need several lines.
 
 ---
 
