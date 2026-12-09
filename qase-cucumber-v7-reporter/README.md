@@ -219,7 +219,7 @@ gradle test
 
 ## Requirements
 
-- **Cucumber**: Version 7.14.0 or higher
+- **Cucumber**: Version 7.14.0 or higher (for Cucumber 8, use [qase-cucumber-v8-reporter](../qase-cucumber-v8-reporter/))
 - **Java**: Version 1.8 or higher
 
 ## Documentation

@@ -17,6 +17,7 @@ use the corresponding reporter module instead:
 * [Cucumber5](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber-v5-reporter#readme)
 * [Cucumber6](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber-v6-reporter#readme)
 * [Cucumber7](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber-v7-reporter#readme)
+* [Cucumber8](https://github.com/qase-tms/qase-java/tree/main/qase-cucumber-v8-reporter#readme)
 
 ## Configuration
 

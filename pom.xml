@@ -7,7 +7,7 @@
     <groupId>io.qase</groupId>
     <artifactId>qase-java</artifactId>
     <packaging>pom</packaging>
-    <version>4.1.69</version>
+    <version>4.1.70</version>
     <modules>
         <module>qase-java-commons</module>
         <module>qase-api-client</module>
@@ -20,6 +20,7 @@
         <module>qase-cucumber-v5-reporter</module>
         <module>qase-cucumber-v6-reporter</module>
         <module>qase-cucumber-v7-reporter</module>
+        <module>qase-cucumber-v8-reporter</module>
     </modules>
 
     <url>https://www.qase.io</url>
@@ -41,6 +42,7 @@
         <cucumber5-java.version>5.7.0</cucumber5-java.version>
         <cucumber6-java.version>6.11.0</cucumber6-java.version>
         <cucumber7-java.version>7.14.0</cucumber7-java.version>
+        <cucumber8-java.version>8.1.0</cucumber8-java.version>
         <swagger-core-version>2.0.0</swagger-core-version>
         <aspectj.version>1.9.25.1</aspectj.version>
         <jackson.version>2.18.11</jackson.version>
