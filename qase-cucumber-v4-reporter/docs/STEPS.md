@@ -9,10 +9,9 @@ This guide covers how test steps are reported to Qase when using the Cucumber 4 
 Cucumber 4 automatically reports every Given/When/Then step in your feature files as a test step in Qase:
 
 - **No @Step annotation needed** — The `QaseEventListener` handles step reporting via Cucumber's event system
-- **BDD keywords included** — Step titles include the keyword: "Given the user is logged in", "When the user clicks checkout"
+- **Step text without keyword** — Cucumber 4 plugin events carry the step text without the Gherkin keyword, and the reporter sends it as is: "the user is logged in", "the user clicks checkout"
 - **Automatic status mapping** — Cucumber step status (PASSED/FAILED/SKIPPED) maps to Qase step status
 - **Data tables captured** — Data table content is captured in step data (since v4.1.4)
-- **BDD keywords preserved** — Keywords (Given/When/Then/And/But) are included in step titles (since v4.1.5)
 
 ---
 
@@ -83,7 +82,7 @@ Steps:
 - And the welcome message should say "Hello, Admin"              [PASSED]
 ```
 
-**Note:** Each Gherkin step becomes a separate step in the Qase test result. The BDD keyword (Given, When, Then, And, But) is preserved in the step title.
+**Note:** Each Gherkin step becomes a separate step in the Qase test result. With Cucumber 4, the step title is the step text without the Given/When/Then keyword.
 
 ---
 
@@ -113,7 +112,7 @@ public class ActionSteps {
 }
 ```
 
-Comments are added to the test case and visible in the test result details in Qase.
+The comment belongs to the test case, not to the step, and each call replaces the previous one: in this example only "Found ... results" reaches Qase. Build one message if you need several lines.
 
 ---
 
@@ -393,8 +392,7 @@ public void completeCheckout() {
 **Problem:** Step titles in Qase don't include Given/When/Then keywords.
 
 **Solution:**
-- BDD keyword prefix (Given/When/Then/And/But) was added in v4.1.5. Ensure you're using v4.1.5 or later.
-- Earlier versions show only the step text without the keyword.
+- The Cucumber 4 reporter sends the step text without the keyword. Keywords appear in step titles with Cucumber 5 and later.
 - Check your reporter version in pom.xml or build.gradle.
 
 ### Data Tables Not Captured

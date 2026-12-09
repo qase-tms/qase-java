@@ -8,7 +8,7 @@ This guide covers migration from Qase Java Reporter v3 to v4 for the JUnit 5 rep
 
 | Version Range | Key Changes |
 |---|---|
-| v4.0.0 - v4.1.34 (current) | New architecture, v2 API, qase.config.json, new annotations |
+| v4.x (current) | New architecture, v2 API, qase.config.json, new annotations |
 | v3.x (v3.2.1 last) | Legacy architecture, v1 API, env-only configuration |
 
 ---
@@ -49,7 +49,7 @@ This guide covers migration from Qase Java Reporter v3 to v4 for the JUnit 5 rep
 <dependency>
     <groupId>io.qase</groupId>
     <artifactId>qase-junit5-reporter</artifactId>
-    <version>4.1.34</version>
+    <version>4.1.69</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -61,7 +61,7 @@ testImplementation 'io.qase:qase-junit5:3.2.1'
 
 **Gradle After (v4):**
 ```groovy
-testImplementation 'io.qase:qase-junit5-reporter:4.1.34'
+testImplementation 'io.qase:qase-junit5-reporter:4.1.69'
 ```
 
 ### Step 2: Update Configuration
@@ -87,7 +87,7 @@ QASE_RUN_NAME=My Test Run
     "project": "DEMO",
     "api": {
       "token": "your_token",
-      "host": "https://api.qase.io/v2"
+      "host": "qase.io"
     },
     "run": {
       "title": "My Test Run",
@@ -270,7 +270,7 @@ public class LoginTests {
 
 ## Verification Checklist
 
-- [ ] Maven/Gradle dependency updated to `qase-junit5-reporter` v4.1.34
+- [ ] Maven/Gradle dependency updated to `qase-junit5-reporter` 4.x (latest)
 - [ ] Old `qase-junit5` dependency removed
 - [ ] `qase.config.json` created in project root (or env vars updated)
 - [ ] All imports updated from `io.qase.api.*` to `io.qase.commons.*`
@@ -301,7 +301,7 @@ public class LoginTests {
 
 **Solution:**
 - Verify `QASE_MODE=testops` (not `QASE_ENABLE=true`)
-- Check API token uses v2 API host (https://api.qase.io/v2)
+- Check `testops.api.host`: a bare domain such as `qase.io` or `eu.qase.io`, without `https://` or a path
 - Enable debug: `"debug": true` in qase.config.json
 - Check JUnit 5 platform properties: ensure `junit.jupiter.extensions.autodetection.enabled=true`
 

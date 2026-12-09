@@ -11,9 +11,9 @@ The Qase JUnit 4 Reporter enables seamless integration between your JUnit 4 test
 - Auto-create test cases from your test code
 - Report test results with rich metadata (fields, attachments, steps)
 - Assign tags to test cases via `@QaseTags` annotation
-- Support for parameterized tests
+- Parameterized runs reported as separate results (parameter values are not sent yet)
 - Flexible configuration (file, environment variables, system properties)
-- Real-time reporting with batched uploads
+- Results uploaded in batches while tests run (every `batch.size` results, the rest at the end)
 
 ## Installation
 
@@ -25,7 +25,7 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>io.qase</groupId>
     <artifactId>qase-junit4-reporter</artifactId>
-    <version>4.1.34</version>
+    <version>4.1.69</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -35,10 +35,44 @@ Add the following dependency to your `pom.xml`:
 Add the following to your `build.gradle`:
 
 ```groovy
-testImplementation 'io.qase:qase-junit4-reporter:4.1.34'
+testImplementation 'io.qase:qase-junit4-reporter:4.1.69'
 ```
 
 > **Note:** The reporter requires AspectJ weaver for step functionality. See the [examples directory](../examples/junit4/) for complete Maven and Gradle setup including AspectJ configuration.
+
+### Register the listener
+
+JUnit 4 has no automatic extension loading, so the listener must be registered explicitly. Without it, tests run but nothing is reported.
+
+**Maven** — pass the listener to Surefire, next to the AspectJ agent:
+
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <configuration>
+        <argLine>-javaagent:"${user.home}/.m2/repository/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
+        <properties>
+            <property>
+                <name>listener</name>
+                <value>io.qase.junit4.QaseListener</value>
+            </property>
+        </properties>
+    </configuration>
+</plugin>
+```
+
+**Gradle** — Gradle cannot register JUnit 4 listeners, so the reporter adds itself through AspectJ. Create `src/test/resources/META-INF/aop-ajc.xml`:
+
+```xml
+<aspectj>
+    <aspects>
+        <aspect name="io.qase.junit4.QaseJunit4Aspects"/>
+    </aspects>
+</aspectj>
+```
+
+Do not use this file with Maven Surefire: there the listener property above is the way to register.
 
 ## Quick Start
 
@@ -133,7 +167,7 @@ The reporter is configured via (in order of priority):
 }
 ```
 
-> **Full configuration reference:** See [qase-java-commons](../qase-java-commons/README.md#configuration) for all available options including logging, status mapping, execution plans, and more.
+> **Full configuration reference:** See [qase-java-commons](../qase-java-commons/README.md#configuration) for all available options, including logging, batching, status filtering and test plans.
 
 ## Usage
 
@@ -157,7 +191,10 @@ Enhance your tests with additional information:
 @Test
 @QaseId(1)
 @QaseTitle("Verify user authentication")
-@QaseFields({"priority:high", "layer:api"})
+@QaseFields({
+    @Field(name = "priority", value = "high"),
+    @Field(name = "layer", value = "api")
+})
 @QaseSuite("Authentication")
 public void testAuth() {
     Qase.comment("Testing auth with valid credentials");

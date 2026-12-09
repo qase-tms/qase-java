@@ -386,7 +386,7 @@ test {
 **Possible causes:**
 
 1. Parameter names must match exactly: `@Step("Login as {username}")` requires method parameter named `username`.
-2. AspectJ must have access to parameter name metadata — ensure compilation preserves parameter names (`-parameters` flag) or use matching by position.
+2. AspectJ must have access to parameter name metadata — ensure compilation preserves parameter names (`-parameters` flag). Placeholders are matched by name only; positional forms such as `{0}` are not supported.
 
 **Solutions:**
 

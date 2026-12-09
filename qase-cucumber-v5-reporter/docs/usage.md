@@ -111,7 +111,7 @@ Feature: Authentication
     Then the user sees the dashboard
 ```
 
-**Note:** Underscores in the tag value will be converted to spaces in Qase (e.g., `Successful_login_with_valid_credentials` becomes "Successful login with valid credentials").
+**Note:** Gherkin tags cannot contain spaces, and the value is sent as written: `Successful_login_with_valid_credentials` appears in Qase with the underscores. The value also cannot contain `=`.
 
 ---
 
@@ -144,7 +144,7 @@ Feature: Authentication
     Then the user sees the dashboard
 ```
 
-**Note:** Use valid JSON format in the tag value. Underscores in string values will be converted to spaces.
+**Note:** Use valid JSON in the tag value, without spaces and without `=`. Values are sent as written; underscores are not converted to spaces.
 
 ---
 
@@ -319,7 +319,7 @@ Feature: Shopping Cart
 
 ### Adding Comments in Steps
 
-Add contextual comments to steps using `Qase.comment()` in your step definitions:
+Call `Qase.comment()` from a step definition to set the test case comment. The comment belongs to the test case, not to the step, and each call replaces the previous one:
 
 ```java
 package com.example.steps;
@@ -507,12 +507,15 @@ The reporter automatically classifies test results based on the type of failure:
 | FAILED (other) | invalid | Step failed due to non-assertion error (`NullPointerException`, `RuntimeException`, etc.) |
 | SKIPPED | skipped | Scenario was skipped |
 | PENDING | skipped | Step definition is pending |
-| UNDEFINED | invalid | Step definition is missing |
+| UNDEFINED | skipped | Step definition is missing |
+| AMBIGUOUS | skipped | More than one step definition matches |
+
+Steps that did not run (pending, undefined, ambiguous, or after a failed step) are reported as `blocked`.
 
 The distinction between `failed` and `invalid` helps you separate real test failures from infrastructure or code issues:
 
 - **failed** — the scenario executed correctly but an assertion did not pass (e.g., `assertEquals(expected, actual)` mismatch). This indicates a bug in the application under test.
-- **invalid** — the scenario could not complete due to an unexpected error (e.g., `NullPointerException`, network timeout, missing resource) or a missing step definition. This indicates a problem with the test environment or test code itself.
+- **invalid** — the scenario could not complete due to an unexpected error (e.g., `NullPointerException`, network timeout, missing resource) This indicates a problem with the test environment or test code itself.
 
 The reporter detects assertion libraries automatically, including JUnit (`org.junit`), AssertJ (`org.assertj`), and OpenTest4J (`org.opentest4j`).
 

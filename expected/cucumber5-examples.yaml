@@ -23,7 +23,7 @@ results:
   - smoke
   steps:
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -39,15 +39,15 @@ results:
     status: passed
   steps:
   - data:
-      action: Given  a user with username "invalid"
+      action: Given a user with username "invalid"
     execution:
       status: passed
   - data:
-      action: When  the user attempts to login
+      action: When the user attempts to login
     execution:
       status: passed
   - data:
-      action: Then  the login result is "denied"
+      action: Then the login result is "denied"
     execution:
       status: passed
   params:
@@ -66,13 +66,13 @@ results:
     status: passed
   steps:
   - data:
-      action: When  a file is attached
+      action: When a file is attached
     execution:
       status: passed
       attachments:
       - file_name: test-attachment.txt
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -88,7 +88,7 @@ results:
     status: passed
   steps:
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -103,15 +103,15 @@ results:
     status: passed
   steps:
   - data:
-      action: Given  an item "Widget" with quantity 5
+      action: Given an item "Widget" with quantity 5
     execution:
       status: passed
   - data:
-      action: When  the item is processed
+      action: When the item is processed
     execution:
       status: passed
   - data:
-      action: Then  the processing completes
+      action: Then the processing completes
     execution:
       status: passed
   params:
@@ -130,14 +130,14 @@ results:
     status: passed
   steps:
   - data:
-      action: When  a nested step adds an attachment
+      action: When a nested step adds an attachment
     execution:
       status: passed
       attachments:
       - file_name: nested-log.txt
         mime_type: text/plain
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -153,14 +153,14 @@ results:
     status: passed
   steps:
   - data:
-      action: When  byte array content is attached
+      action: When byte array content is attached
     execution:
       status: passed
       attachments:
       - file_name: result.json
         mime_type: application/json
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -177,7 +177,7 @@ results:
     status: passed
   steps:
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -193,15 +193,15 @@ results:
     status: passed
   steps:
   - data:
-      action: Given  a user with username "guest"
+      action: Given a user with username "guest"
     execution:
       status: passed
   - data:
-      action: When  the user attempts to login
+      action: When the user attempts to login
     execution:
       status: passed
   - data:
-      action: Then  the login result is "limited"
+      action: Then the login result is "limited"
     execution:
       status: passed
   params:
@@ -220,11 +220,11 @@ results:
     status: passed
   steps:
   - data:
-      action: When  a comment is added
+      action: When a comment is added
     execution:
       status: passed
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -240,25 +240,25 @@ results:
     status: passed
   steps:
   - data:
-      action: When  a comment is added
+      action: When a comment is added
     execution:
       status: passed
   - data:
-      action: And  string content is attached
+      action: And string content is attached
     execution:
       status: passed
       attachments:
       - file_name: log-output.txt
         mime_type: text/plain
   - data:
-      action: And  byte array content is attached
+      action: And byte array content is attached
     execution:
       status: passed
       attachments:
       - file_name: result.json
         mime_type: application/json
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -274,15 +274,15 @@ results:
     status: passed
   steps:
   - data:
-      action: Given  a user with username "admin"
+      action: Given a user with username "admin"
     execution:
       status: passed
   - data:
-      action: When  the user attempts to login
+      action: When the user attempts to login
     execution:
       status: passed
   - data:
-      action: Then  the login result is "success"
+      action: Then the login result is "success"
     execution:
       status: passed
   params:
@@ -301,7 +301,7 @@ results:
     status: passed
   steps:
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -318,14 +318,14 @@ results:
     status: passed
   steps:
   - data:
-      action: When  string content is attached
+      action: When string content is attached
     execution:
       status: passed
       attachments:
       - file_name: log-output.txt
         mime_type: text/plain
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -341,15 +341,15 @@ results:
     status: passed
   steps:
   - data:
-      action: Given  an item "Gizmo" with quantity 1
+      action: Given an item "Gizmo" with quantity 1
     execution:
       status: passed
   - data:
-      action: When  the item is processed
+      action: When the item is processed
     execution:
       status: passed
   - data:
-      action: Then  the processing completes
+      action: Then the processing completes
     execution:
       status: passed
   params:
@@ -368,7 +368,7 @@ results:
     status: passed
   steps:
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -384,15 +384,15 @@ results:
     status: passed
   steps:
   - data:
-      action: Given  an item "Gadget" with quantity 10
+      action: Given an item "Gadget" with quantity 10
     execution:
       status: passed
   - data:
-      action: When  the item is processed
+      action: When the item is processed
     execution:
       status: passed
   - data:
-      action: Then  the processing completes
+      action: Then the processing completes
     execution:
       status: passed
   params:
@@ -413,11 +413,7 @@ results:
   - regression
   steps:
   - data:
-      action: Then  the test passes
-    execution:
-      status: passed
-  - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:
@@ -433,7 +429,7 @@ results:
     status: passed
   steps:
   - data:
-      action: Then  the test passes
+      action: Then the test passes
     execution:
       status: passed
   relations:

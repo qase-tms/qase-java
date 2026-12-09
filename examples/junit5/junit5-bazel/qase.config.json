@@ -25,7 +25,6 @@
     "project": "<project_code>",
     "batch": {
       "size": 200
-    },
-    "useV2": true
+    }
   }
 }

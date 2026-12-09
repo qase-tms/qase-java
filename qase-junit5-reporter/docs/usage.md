@@ -627,7 +627,9 @@ The reporter automatically classifies test results based on the type of failure:
 | Passed | passed | Test completed successfully |
 | Failed (assertion) | failed | Test failed due to assertion error (`AssertionError`, `assertEquals`, etc.) |
 | Failed (other) | invalid | Test failed due to non-assertion error (`NullPointerException`, `RuntimeException`, etc.) |
-| Disabled | skipped | Test was skipped via `@Disabled` |
+| Aborted (assumption failed) | skipped | `Assumptions.assumeTrue(...)` and similar did not hold |
+
+Tests disabled with `@Disabled` (or a disabled condition) are not run and are not sent to Qase.
 
 The distinction between `failed` and `invalid` helps you separate real test failures from infrastructure or code issues:
 

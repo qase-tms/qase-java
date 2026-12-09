@@ -231,7 +231,7 @@ When using the content or bytes overloads, you must specify the MIME type explic
 | `.pdf` | `application/pdf` | Reports, generated documents |
 | `.zip` | `application/zip` | Compressed archives |
 
-**Important:** For file path attachments (`Qase.attach("/path/to/file")`), MIME types are inferred automatically by the server. For content/bytes attachments, always specify the correct MIME type.
+**Important:** In TestOps mode the MIME type is not sent: Qase determines the type from the file name, so give content/bytes attachments a name with the right extension (`screenshot.png`, `response.json`). The MIME type you pass is written to the local report in report mode.
 
 ---
 
@@ -461,7 +461,8 @@ public class ConditionalAttachmentTests {
 **Symptoms:** Attachments appear as "unknown" type or fail to display correctly in Qase.
 
 **Solutions:**
-- For content/bytes overloads, MIME type is whatever you pass — ensure it matches the actual content
+- Qase determines the type from the file name: use the extension that matches the content (`.png`, `.json`, `.html`)
+- In report mode, the MIME type is whatever you pass — ensure it matches the actual content
 - Common mistake: passing `"text/plain"` for binary data or vice versa
 - For JSON responses, use `"application/json"` not `"text/plain"`
 - For PNG screenshots, use `"image/png"` not `"image/jpg"`
@@ -496,7 +497,7 @@ public class ConditionalAttachmentTests {
 - Verify firewall rules allow outbound connections to Qase API
 - Reduce attachment sizes or count
 - Enable debug logging to see where the timeout occurs
-- Check for very large files (>50MB may cause issues)
+- Check for very large files: attachments larger than 32 MB are skipped
 
 ---
 

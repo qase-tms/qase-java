@@ -530,6 +530,8 @@ public class ParameterizedTests {
 }
 ```
 
+Each parameter set is reported as a separate result, with the index in the title (`testLoginWithDifferentUsers[0]`, `[1]`, ...). The parameter values themselves are not sent to Qase yet.
+
 ---
 
 ## Running Tests
@@ -631,7 +633,9 @@ The reporter automatically classifies test results based on the type of failure:
 | Passed | passed | Test completed successfully |
 | Failed (assertion) | failed | Test failed due to assertion error (`AssertionError`, `assertEquals`, etc.) |
 | Failed (other) | invalid | Test failed due to non-assertion error (`NullPointerException`, `RuntimeException`, etc.) |
-| Skipped | skipped | Test was skipped |
+| Assumption failed | skipped | `Assume.assumeTrue(...)` and similar did not hold |
+
+Tests marked `@Ignore` are not run and are not sent to Qase.
 
 The distinction between `failed` and `invalid` helps you separate real test failures from infrastructure or code issues:
 
