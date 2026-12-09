@@ -1,0 +1,249 @@
+examples/junit4/junit4-gradle/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+examples/junit5/junit5-bazel/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+examples/cucumber3/cucumber3-maven/pom.xml
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+examples/cucumber5/cucumber5-maven/pom.xml
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+examples/cucumber4/cucumber4-maven/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+examples/cucumber7/cucumber7-maven-testng/pom.xml
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+qase-junit4-reporter/docs/ATTACHMENTS.md
+  s_fddcf13d01ddf1::t_5f92efcceae8c3 234,464-465,500
+examples/cucumber7/cucumber7-gradle-junit5/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 27
+qase-cucumber-v4-reporter/docs/ATTACHMENTS.md
+  s_fddcf13d01ddf1::t_8cfb49de2f7036 186,285
+changelog.md
+  s_fddcf13d01ddf1::t_b2453d89ab0910 160,217
+examples/kotlin/testng/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+qase-cucumber-v3-reporter/docs/UPGRADE.md
+  s_fddcf13d01ddf1::t_1c3a4333240db1 90,309
+  s_fddcf13d01ddf1::t_90f10dd9f07508 11,52,64,280
+  s_fddcf13d01ddf1::t_8cfb49de2f7036 210-212,245-247
+examples/cucumber7/cucumber7-maven-junit4/pom.xml
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+qase-cucumber-v6-reporter/docs/usage.md
+  s_fddcf13d01ddf1::t_63e8a1ae8cdf19 114,147
+  s_fddcf13d01ddf1::t_751941738eeffd 510-513,518
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 322
+qase-junit5-reporter/docs/ATTACHMENTS.md
+  s_fddcf13d01ddf1::t_5f92efcceae8c3 234,464-465,500
+qase-testng-reporter/docs/ATTACHMENTS.md
+  s_fddcf13d01ddf1::t_5f92efcceae8c3 234,464-465,500
+examples/cucumber3/cucumber3-maven/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+examples/cucumber6/cucumber6-gradle/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+examples/junit5/junit5-gradle/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 24
+examples/testng/testng-maven/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+examples/cucumber4/cucumber4-gradle/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 25
+examples/testng/testng-maven/pom.xml
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+  s_fddcf13d01ddf1::t_54662ea6ef301c 17,24
+qase-junit4-reporter/docs/UPGRADE.md
+  s_fddcf13d01ddf1::t_1c3a4333240db1 90,305
+  s_fddcf13d01ddf1::t_8a84a7ddad23c0 174,176
+  s_fddcf13d01ddf1::t_90f10dd9f07508 11,52,64,274
+examples/cucumber4/cucumber4-maven/pom.xml
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+examples/cucumber6/cucumber6-maven/pom.xml
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+qase-cucumber-v5-reporter/docs/STEPS.md
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 116
+qase-junit4-reporter/README.md
+  s_fddcf13d01ddf1::t_90f10dd9f07508 28,38
+  s_fddcf13d01ddf1::t_40319ad29701bb 170
+  s_fddcf13d01ddf1::t_c265ca68d73a0f 14,16
+  s_fddcf13d01ddf1::t_c2850e64424b9b 43-76
+  s_fddcf13d01ddf1::t_1c3a4333240db1 194-197
+qase-cucumber-v4-reporter/README.md
+  s_fddcf13d01ddf1::t_c265ca68d73a0f 15
+  s_fddcf13d01ddf1::t_751941738eeffd 191-194
+  s_fddcf13d01ddf1::t_40319ad29701bb 141
+  s_fddcf13d01ddf1::t_45d8865ef153bc 61-75,87,164
+  s_fddcf13d01ddf1::t_90f10dd9f07508 27,37
+examples/cucumber6/cucumber6-gradle/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 25
+examples/junit5/junit5-gradle/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+qase-cucumber-v7-reporter/README.md
+  s_fddcf13d01ddf1::t_751941738eeffd 199-202
+  s_fddcf13d01ddf1::t_c265ca68d73a0f 16
+  s_fddcf13d01ddf1::t_90f10dd9f07508 28,38
+  s_fddcf13d01ddf1::t_40319ad29701bb 149
+  s_fddcf13d01ddf1::t_45d8865ef153bc 62-83,95,172
+qase-cucumber-v5-reporter/docs/UPGRADE.md
+  s_fddcf13d01ddf1::t_1c3a4333240db1 90,309
+  s_fddcf13d01ddf1::t_90f10dd9f07508 11,52,64,280
+qase-cucumber-v3-reporter/README.md
+  s_fddcf13d01ddf1::t_90f10dd9f07508 27,37
+  s_fddcf13d01ddf1::t_751941738eeffd 191-194
+  s_fddcf13d01ddf1::t_45d8865ef153bc 61-75,87,164
+  s_fddcf13d01ddf1::t_c265ca68d73a0f 15
+  s_fddcf13d01ddf1::t_40319ad29701bb 141
+expected/cucumber7-examples.yaml
+  s_fddcf13d01ddf1::t_1f7831958538f1 19,34,51,67,71,75,96,112,128,132,136,155,161,177,184,200,207,223,227,231,250,254,270,277,300,316,320,324,343,347,351,370,387,391,395,414,418,425,432
+examples/junit5/junit5-maven/pom.xml
+  s_fddcf13d01ddf1::t_54662ea6ef301c 17,25,36,42
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+examples/cucumber7/cucumber7-maven-junit5/pom.xml
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+  s_fddcf13d01ddf1::t_54662ea6ef301c 18,26
+qase-cucumber-v6-reporter/docs/UPGRADE.md
+  s_fddcf13d01ddf1::t_90f10dd9f07508 11,52,64,280
+  s_fddcf13d01ddf1::t_1c3a4333240db1 90,309
+qase-junit5-reporter/docs/UPGRADE.md
+  s_fddcf13d01ddf1::t_1c3a4333240db1 90,304
+  s_fddcf13d01ddf1::t_90f10dd9f07508 11,52,64,273
+qase-cucumber-v7-reporter/docs/usage.md
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 322
+  s_fddcf13d01ddf1::t_751941738eeffd 510-513,518
+  s_fddcf13d01ddf1::t_63e8a1ae8cdf19 114,147
+examples/cucumber3/cucumber3-gradle/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 25
+examples/cucumber7/cucumber7-gradle-junit4/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 25
+qase-testng-reporter/docs/usage.md
+  s_fddcf13d01ddf1::t_1c3a4333240db1 1038
+examples/cucumber7/cucumber7-gradle-testng/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 25
+examples/kotlin/junit4/build.gradle.kts
+  s_fddcf13d01ddf1::t_90f10dd9f07508 25
+qase-junit4-reporter/docs/STEPS.md
+  s_fddcf13d01ddf1::t_413b979653bebe 389
+qase-junit5-reporter/docs/STEPS.md
+  s_fddcf13d01ddf1::t_413b979653bebe 389
+qase-cucumber-v7-reporter/docs/STEPS.md
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 116
+qase-cucumber-v3-reporter/docs/ATTACHMENTS.md
+  s_fddcf13d01ddf1::t_8cfb49de2f7036 36,70,92,116,140-142,185-186,262,286-287,311,335
+examples/cucumber5/cucumber5-maven/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+examples/testng/testng-gradle/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 27
+qase-testng-reporter/README.md
+  s_fddcf13d01ddf1::t_1c3a4333240db1 160-163
+  s_fddcf13d01ddf1::t_c265ca68d73a0f 16
+  s_fddcf13d01ddf1::t_90f10dd9f07508 28,38
+  s_fddcf13d01ddf1::t_40319ad29701bb 136
+qase-cucumber-v4-reporter/docs/usage.md
+  s_fddcf13d01ddf1::t_63e8a1ae8cdf19 114,147
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 322
+  s_fddcf13d01ddf1::t_99c3829abd6a48 477,482,487,492
+  s_fddcf13d01ddf1::t_751941738eeffd 510-513,518
+examples/junit4/junit4-maven/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+qase-cucumber-v7-reporter/docs/UPGRADE.md
+  s_fddcf13d01ddf1::t_1c3a4333240db1 90,309
+  s_fddcf13d01ddf1::t_90f10dd9f07508 11,52,64,280
+examples/kotlin/testng/build.gradle.kts
+  s_fddcf13d01ddf1::t_90f10dd9f07508 25
+qase-cucumber-v4-reporter/docs/UPGRADE.md
+  s_fddcf13d01ddf1::t_1c3a4333240db1 90,309
+  s_fddcf13d01ddf1::t_90f10dd9f07508 11,52,64,280
+qase-cucumber-v5-reporter/README.md
+  s_fddcf13d01ddf1::t_45d8865ef153bc 61-75,87,164
+  s_fddcf13d01ddf1::t_c265ca68d73a0f 15
+  s_fddcf13d01ddf1::t_40319ad29701bb 141
+  s_fddcf13d01ddf1::t_751941738eeffd 191-194
+  s_fddcf13d01ddf1::t_90f10dd9f07508 27,37
+examples/cucumber4/cucumber4-gradle/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+examples/junit5/junit5-maven/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+qase-junit5-reporter/docs/usage.md
+  s_fddcf13d01ddf1::t_348fc206fac297 630-632
+examples/cucumber6/cucumber6-maven/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+qase-cucumber-v4-reporter/docs/STEPS.md
+  s_fddcf13d01ddf1::t_4592342baa621f 12,395
+  s_fddcf13d01ddf1::t_7cf6c6f13c6570 85
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 115
+expected/cucumber5-examples.yaml
+  s_fddcf13d01ddf1::t_1f7831958538f1 26,42,46,50,69,75,91,106,110,114,133,140,156,163,180,196,200,204,223,227,243,247,254,261,277,281,285,304,321,328,344,348,352,371,387,391,395,416,432
+qase-testng-reporter/docs/UPGRADE.md
+  s_fddcf13d01ddf1::t_1c3a4333240db1 90,312
+  s_fddcf13d01ddf1::t_90f10dd9f07508 11,52,64,282
+examples/cucumber3/cucumber3-gradle/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+.github/workflows/build.yaml
+  s_fddcf13d01ddf1::t_e88a04523bf63f 49-66,93-94,96
+qase-junit4-reporter/docs/usage.md
+  s_fddcf13d01ddf1::t_816221b82cc809 636-638
+  s_fddcf13d01ddf1::t_938a2f76ae11a5 533-534
+examples/kotlin/junit5/build.gradle.kts
+  s_fddcf13d01ddf1::t_90f10dd9f07508 24
+examples/cucumber5/cucumber5-gradle/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 25
+examples/testng/testng-gradle/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+qase-cucumber-v3-reporter/docs/usage.md
+  s_fddcf13d01ddf1::t_63e8a1ae8cdf19 114,147
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 322
+  s_fddcf13d01ddf1::t_751941738eeffd 510-513,518
+  s_fddcf13d01ddf1::t_8cfb49de2f7036 237,256,328,354,567-569
+  s_fddcf13d01ddf1::t_99c3829abd6a48 477,482,487,492
+examples/kotlin/junit4/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+examples/junit4/junit4-maven/pom.xml
+  s_fddcf13d01ddf1::t_51cb818c9b59ae 16
+qase-java-commons/README.md
+  s_fddcf13d01ddf1::t_40319ad29701bb 15-19
+  s_fddcf13d01ddf1::t_ea11de94a5a4d3 41,47-48
+qase-junit5-reporter/README.md
+  s_fddcf13d01ddf1::t_90f10dd9f07508 28,38
+  s_fddcf13d01ddf1::t_1c3a4333240db1 160-163
+  s_fddcf13d01ddf1::t_c265ca68d73a0f 16
+  s_fddcf13d01ddf1::t_348fc206fac297 210
+  s_fddcf13d01ddf1::t_40319ad29701bb 136
+examples/junit4/junit4-gradle/build.gradle
+  s_fddcf13d01ddf1::t_90f10dd9f07508 20
+examples/kotlin/junit5/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+qase-testng-reporter/docs/STEPS.md
+  s_fddcf13d01ddf1::t_413b979653bebe 389
+qase-cucumber-v3-reporter/docs/STEPS.md
+  s_fddcf13d01ddf1::t_4592342baa621f 12,395
+  s_fddcf13d01ddf1::t_7cf6c6f13c6570 85
+  s_fddcf13d01ddf1::t_8cfb49de2f7036 41-44,97,127,180,242
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 115
+qase-cucumber-v6-reporter/docs/STEPS.md
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 116
+qase-cucumber-v5-reporter/docs/usage.md
+  s_fddcf13d01ddf1::t_63e8a1ae8cdf19 114,147
+  s_fddcf13d01ddf1::t_d3f38b31a8bd80 322
+  s_fddcf13d01ddf1::t_751941738eeffd 510-513,518
+qase-cucumber-v6-reporter/README.md
+  s_fddcf13d01ddf1::t_90f10dd9f07508 27,37
+  s_fddcf13d01ddf1::t_c265ca68d73a0f 15
+  s_fddcf13d01ddf1::t_45d8865ef153bc 61-75,87,164
+  s_fddcf13d01ddf1::t_751941738eeffd 191-194
+  s_fddcf13d01ddf1::t_40319ad29701bb 141
+examples/cucumber7/cucumber7-gradlekts-junit5/build.gradle.kts
+  s_fddcf13d01ddf1::t_90f10dd9f07508 28
+examples/cucumber5/cucumber5-gradle/qase.config.json
+  s_fddcf13d01ddf1::t_029fb03347abf1 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "72bcf53d2e9c2e04e8f7e8c0134c1d66716e64fb",
+  "prompts": {},
+  "sessions": {
+    "s_fddcf13d01ddf1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3dd878e5-d485-4360-8b1a-ceeb62f86377",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
