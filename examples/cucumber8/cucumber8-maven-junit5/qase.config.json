@@ -1,0 +1,30 @@
+{
+  "mode": "testops",
+  "fallback": "off",
+  "debug": true,
+  "report": {
+    "driver": "local",
+    "connection": {
+      "local": {
+        "path": "./build/report",
+        "format": "json"
+      }
+    }
+  },
+  "testops": {
+    "api": {
+      "token": "<token>",
+      "host": "qase.io"
+    },
+    "run": {
+      "title": "Cucumber8 test run",
+      "description": "Cucumber8 examples",
+      "complete": true
+    },
+    "defect": false,
+    "project": "<project code>",
+    "batch": {
+      "size": 200
+    }
+  }
+}

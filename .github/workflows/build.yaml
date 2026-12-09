@@ -64,6 +64,9 @@ jobs:
             expected-file: expected/cucumber7-examples.yaml
             # Cucumber 7.34 needs JUnit Platform 5.13 or later.
             versions: -Dcucumber.version=7.34.9 -Djunit.version=6.1.3
+          - framework: cucumber8
+            example-dir: examples/cucumber8/cucumber8-maven-junit5
+            expected-file: expected/cucumber8-examples.yaml
     steps:
       - uses: actions/checkout@v4
 

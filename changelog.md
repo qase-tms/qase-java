@@ -1,3 +1,9 @@
+# qase-java 4.1.70
+
+## What's new
+
+- New `qase-cucumber-v8-reporter` for Cucumber 8 (Java 17 or later). The Cucumber 7 reporter fails on Cucumber 8 with `NoSuchMethodError: Location.getLine()`. Register `io.qase.cucumber8.QaseEventListener` as the plugin; tags, `Qase` methods and configuration are the same as for Cucumber 7. See the [upgrade guide](qase-cucumber-v8-reporter/docs/UPGRADE.md).
+
 # qase-java 4.1.69
 
 ## What's new
