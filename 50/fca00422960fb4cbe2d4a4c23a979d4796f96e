@@ -1,0 +1,61 @@
+changelog.md
+  s_1029e32513ae75::t_b6e8d8988396bb 1-4
+pom.xml
+  s_1029e32513ae75::t_76d12fc631172e 10
+qase-api-client/docs/TestCase.md
+  s_1029e32513ae75::t_546698b52384b4 21
+qase-api-client/docs/TestCaseCreate.md
+  s_1029e32513ae75::t_a55c864227037a 20
+qase-api-client/docs/TestCaseUpdate.md
+  s_1029e32513ae75::t_52145fae584118 20
+qase-api-client/docs/TestCasebulkCasesInner.md
+  s_1029e32513ae75::t_35eabee4af3be5 20
+qase-api-client/pom.xml
+  s_1029e32513ae75::t_8af66afefe022d 8
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCase.java
+  s_1029e32513ae75::t_a093cd0dbbcde5 120-124,505-523,1079,1111,1136,1178
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseCreate.java
+  s_1029e32513ae75::t_4cd351a6dccb00 111-115,438-456,862,887,911,946
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseUpdate.java
+  s_1029e32513ae75::t_6e4d5910ebc1d7 111-115,428-446,814,837,861,894
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCasebulkCasesInner.java
+  s_1029e32513ae75::t_978564673c34a7 111-115,443-461,886,912,936,972
+qase-api-v2-client/pom.xml
+  s_1029e32513ae75::t_8f9a8902b41107 9
+qase-cucumber-v3-reporter/pom.xml
+  s_1029e32513ae75::t_c177c7df0fce2e 8
+qase-cucumber-v4-reporter/pom.xml
+  s_1029e32513ae75::t_9fb9500b34e303 8
+qase-cucumber-v5-reporter/pom.xml
+  s_1029e32513ae75::t_de71be35a8dfc8 8
+qase-cucumber-v6-reporter/pom.xml
+  s_1029e32513ae75::t_050f74142bab51 8
+qase-cucumber-v7-reporter/pom.xml
+  s_1029e32513ae75::t_55c9f547b8e561 8
+qase-cucumber-v8-reporter/pom.xml
+  s_1029e32513ae75::t_58759ecbba9169 8
+qase-java-commons/pom.xml
+  s_1029e32513ae75::t_8087217ca901cb 9
+qase-junit4-reporter/pom.xml
+  s_1029e32513ae75::t_fd60b4afca961d 8
+qase-junit5-reporter/pom.xml
+  s_1029e32513ae75::t_09da9ae5b06f38 8
+qase-testng-reporter/pom.xml
+  s_1029e32513ae75::t_b42b16cbd31fc3 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "50fca00422960fb4cbe2d4a4c23a979d4796f96e",
+  "prompts": {},
+  "sessions": {
+    "s_1029e32513ae75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a400ef28-b0c8-4e9d-9e08-1196781f5911",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
