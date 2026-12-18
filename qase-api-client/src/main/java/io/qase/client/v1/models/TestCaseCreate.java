@@ -108,6 +108,11 @@ public class TestCaseCreate {
   @javax.annotation.Nullable
   private Integer isFlaky;
 
+  public static final String SERIALIZED_NAME_IS_MUTED = "is_muted";
+  @SerializedName(SERIALIZED_NAME_IS_MUTED)
+  @javax.annotation.Nullable
+  private Boolean isMuted;
+
   public static final String SERIALIZED_NAME_SUITE_ID = "suite_id";
   @SerializedName(SERIALIZED_NAME_SUITE_ID)
   @javax.annotation.Nullable
@@ -427,6 +432,25 @@ public class TestCaseCreate {
 
   public void setIsFlaky(@javax.annotation.Nullable Integer isFlaky) {
     this.isFlaky = isFlaky;
+  }
+
+
+  public TestCaseCreate isMuted(@javax.annotation.Nullable Boolean isMuted) {
+    this.isMuted = isMuted;
+    return this;
+  }
+
+  /**
+   * Get isMuted
+   * @return isMuted
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsMuted() {
+    return isMuted;
+  }
+
+  public void setIsMuted(@javax.annotation.Nullable Boolean isMuted) {
+    this.isMuted = isMuted;
   }
 
 
@@ -835,6 +859,7 @@ public class TestCaseCreate {
         Objects.equals(this.type, testCaseCreate.type) &&
         Objects.equals(this.layer, testCaseCreate.layer) &&
         Objects.equals(this.isFlaky, testCaseCreate.isFlaky) &&
+        Objects.equals(this.isMuted, testCaseCreate.isMuted) &&
         Objects.equals(this.suiteId, testCaseCreate.suiteId) &&
         Objects.equals(this.milestoneId, testCaseCreate.milestoneId) &&
         Objects.equals(this.automation, testCaseCreate.automation) &&
@@ -859,7 +884,7 @@ public class TestCaseCreate {
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, preconditions, postconditions, title, severity, priority, behavior, type, layer, isFlaky, suiteId, milestoneId, automation, isManual, isToBeAutomated, status, stepsType, attachments, steps, tags, params, parameters, customField, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(description, preconditions, postconditions, title, severity, priority, behavior, type, layer, isFlaky, isMuted, suiteId, milestoneId, automation, isManual, isToBeAutomated, status, stepsType, attachments, steps, tags, params, parameters, customField, createdAt, updatedAt, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -883,6 +908,7 @@ public class TestCaseCreate {
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    isFlaky: ").append(toIndentedString(isFlaky)).append("\n");
+    sb.append("    isMuted: ").append(toIndentedString(isMuted)).append("\n");
     sb.append("    suiteId: ").append(toIndentedString(suiteId)).append("\n");
     sb.append("    milestoneId: ").append(toIndentedString(milestoneId)).append("\n");
     sb.append("    automation: ").append(toIndentedString(automation)).append("\n");
@@ -917,7 +943,7 @@ public class TestCaseCreate {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("description", "preconditions", "postconditions", "title", "severity", "priority", "behavior", "type", "layer", "is_flaky", "suite_id", "milestone_id", "automation", "isManual", "isToBeAutomated", "status", "steps_type", "attachments", "steps", "tags", "params", "parameters", "custom_field", "created_at", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("description", "preconditions", "postconditions", "title", "severity", "priority", "behavior", "type", "layer", "is_flaky", "is_muted", "suite_id", "milestone_id", "automation", "isManual", "isToBeAutomated", "status", "steps_type", "attachments", "steps", "tags", "params", "parameters", "custom_field", "created_at", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("title"));

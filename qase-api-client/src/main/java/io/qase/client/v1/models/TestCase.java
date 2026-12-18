@@ -117,6 +117,11 @@ public class TestCase {
   @javax.annotation.Nullable
   private Integer isFlaky;
 
+  public static final String SERIALIZED_NAME_IS_MUTED = "is_muted";
+  @SerializedName(SERIALIZED_NAME_IS_MUTED)
+  @javax.annotation.Nullable
+  private Boolean isMuted;
+
   public static final String SERIALIZED_NAME_BEHAVIOR = "behavior";
   @SerializedName(SERIALIZED_NAME_BEHAVIOR)
   @javax.annotation.Nullable
@@ -494,6 +499,25 @@ public class TestCase {
 
   public void setIsFlaky(@javax.annotation.Nullable Integer isFlaky) {
     this.isFlaky = isFlaky;
+  }
+
+
+  public TestCase isMuted(@javax.annotation.Nullable Boolean isMuted) {
+    this.isMuted = isMuted;
+    return this;
+  }
+
+  /**
+   * Get isMuted
+   * @return isMuted
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsMuted() {
+    return isMuted;
+  }
+
+  public void setIsMuted(@javax.annotation.Nullable Boolean isMuted) {
+    this.isMuted = isMuted;
   }
 
 
@@ -1052,6 +1076,7 @@ public class TestCase {
         Objects.equals(this.type, testCase.type) &&
         Objects.equals(this.layer, testCase.layer) &&
         Objects.equals(this.isFlaky, testCase.isFlaky) &&
+        Objects.equals(this.isMuted, testCase.isMuted) &&
         Objects.equals(this.behavior, testCase.behavior) &&
         Objects.equals(this.automation, testCase.automation) &&
         Objects.equals(this.isManual, testCase.isManual) &&
@@ -1083,7 +1108,7 @@ public class TestCase {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, position, title, description, preconditions, postconditions, severity, priority, type, layer, isFlaky, behavior, automation, isManual, isToBeAutomated, status, milestoneId, suiteId, customFields, attachments, stepsType, steps, params, parameters, tags, memberId, authorId, createdAt, updatedAt, deleted, created, updated, externalIssues, additionalProperties);
+    return Objects.hash(id, position, title, description, preconditions, postconditions, severity, priority, type, layer, isFlaky, isMuted, behavior, automation, isManual, isToBeAutomated, status, milestoneId, suiteId, customFields, attachments, stepsType, steps, params, parameters, tags, memberId, authorId, createdAt, updatedAt, deleted, created, updated, externalIssues, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1108,6 +1133,7 @@ public class TestCase {
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    isFlaky: ").append(toIndentedString(isFlaky)).append("\n");
+    sb.append("    isMuted: ").append(toIndentedString(isMuted)).append("\n");
     sb.append("    behavior: ").append(toIndentedString(behavior)).append("\n");
     sb.append("    automation: ").append(toIndentedString(automation)).append("\n");
     sb.append("    isManual: ").append(toIndentedString(isManual)).append("\n");
@@ -1149,7 +1175,7 @@ public class TestCase {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "position", "title", "description", "preconditions", "postconditions", "severity", "priority", "type", "layer", "is_flaky", "behavior", "automation", "isManual", "isToBeAutomated", "status", "milestone_id", "suite_id", "custom_fields", "attachments", "steps_type", "steps", "params", "parameters", "tags", "member_id", "author_id", "created_at", "updated_at", "deleted", "created", "updated", "external_issues"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "position", "title", "description", "preconditions", "postconditions", "severity", "priority", "type", "layer", "is_flaky", "is_muted", "behavior", "automation", "isManual", "isToBeAutomated", "status", "milestone_id", "suite_id", "custom_fields", "attachments", "steps_type", "steps", "params", "parameters", "tags", "member_id", "author_id", "created_at", "updated_at", "deleted", "created", "updated", "external_issues"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
