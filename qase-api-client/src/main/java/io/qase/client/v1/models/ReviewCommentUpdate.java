@@ -61,7 +61,7 @@ public class ReviewCommentUpdate {
   public static final String SERIALIZED_NAME_ATTACHMENTS = "attachments";
   @SerializedName(SERIALIZED_NAME_ATTACHMENTS)
   @javax.annotation.Nullable
-  private List<String> attachments = new ArrayList<>();
+  private List<String> attachments;
 
   public ReviewCommentUpdate() {
   }

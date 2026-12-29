@@ -79,17 +79,17 @@ public class DefectUpdate {
   public static final String SERIALIZED_NAME_ATTACHMENTS = "attachments";
   @SerializedName(SERIALIZED_NAME_ATTACHMENTS)
   @javax.annotation.Nullable
-  private List<String> attachments = new ArrayList<>();
+  private List<String> attachments;
 
   public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom_field";
   @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
   @javax.annotation.Nullable
-  private Map<String, String> customField = new HashMap<>();
+  private Map<String, String> customField;
 
   public static final String SERIALIZED_NAME_TAGS = "tags";
   @SerializedName(SERIALIZED_NAME_TAGS)
   @javax.annotation.Nullable
-  private List<String> tags = new ArrayList<>();
+  private List<String> tags;
 
   public DefectUpdate() {
   }

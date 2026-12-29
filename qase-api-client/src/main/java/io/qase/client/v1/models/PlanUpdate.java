@@ -67,7 +67,7 @@ public class PlanUpdate {
   public static final String SERIALIZED_NAME_CASES = "cases";
   @SerializedName(SERIALIZED_NAME_CASES)
   @javax.annotation.Nullable
-  private List<Long> cases = new ArrayList<>();
+  private List<Long> cases;
 
   public PlanUpdate() {
   }

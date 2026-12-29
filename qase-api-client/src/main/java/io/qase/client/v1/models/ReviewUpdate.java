@@ -58,7 +58,7 @@ public class ReviewUpdate {
   public static final String SERIALIZED_NAME_REVIEWERS = "reviewers";
   @SerializedName(SERIALIZED_NAME_REVIEWERS)
   @javax.annotation.Nullable
-  private List<UUID> reviewers = new ArrayList<>();
+  private List<UUID> reviewers;
 
   public static final String SERIALIZED_NAME_PROPOSED_CASE = "proposed_case";
   @SerializedName(SERIALIZED_NAME_PROPOSED_CASE)

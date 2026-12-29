@@ -80,7 +80,7 @@ public class SharedStepUpdate {
   public static final String SERIALIZED_NAME_STEPS = "steps";
   @SerializedName(SERIALIZED_NAME_STEPS)
   @javax.annotation.Nullable
-  private List<SharedStepContentCreate> steps = new ArrayList<>();
+  private List<SharedStepContentCreate> steps;
 
   public SharedStepUpdate() {
   }
