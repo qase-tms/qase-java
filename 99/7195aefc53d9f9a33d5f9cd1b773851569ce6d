@@ -1,0 +1,75 @@
+changelog.md
+  s_284cb01ff68d9a::t_1f2793ad99d0c5 1-4
+pom.xml
+  s_284cb01ff68d9a::t_112bbb1fd14b40 10
+qase-api-client/docs/ReviewComment.md
+  s_284cb01ff68d9a::t_593bf1301ef529 1-18
+qase-api-client/docs/ReviewCommentCreate.md
+  s_284cb01ff68d9a::t_ed99d9cddf642e 1-14
+qase-api-client/docs/ReviewCommentListResponse.md
+  s_284cb01ff68d9a::t_6df765739d7e68 1-14
+qase-api-client/docs/ReviewCommentListResponseAllOfResult.md
+  s_284cb01ff68d9a::t_5640c32650d15b 1-16
+qase-api-client/docs/ReviewCommentResponse.md
+  s_284cb01ff68d9a::t_424b48e85649c0 1-14
+qase-api-client/docs/ReviewCommentUpdate.md
+  s_284cb01ff68d9a::t_205a53e3e25dc3 1-15
+qase-api-client/docs/ReviewsApi.md
+  s_284cb01ff68d9a::t_7c1d64f2f3748e 9,11,13,16,175-254,333-411,489-569,741-822
+qase-api-client/pom.xml
+  s_284cb01ff68d9a::t_98669b56b6c31f 8
+qase-api-client/src/main/java/io/qase/client/v1/JSON.java
+  s_284cb01ff68d9a::t_1c284e1a8cb6f2 206-211
+qase-api-client/src/main/java/io/qase/client/v1/api/ReviewsApi.java
+  s_284cb01ff68d9a::t_ed3c885e88ed3d 30,34-37,417-591,603-939,948,991,995,998,1003,1006,1011-1012,1015,1021,1030-1031,1036-1037,1040,1046,1055-1057,1062-1063,1073,1082,1084-1085,1090,1093-1094,1102,1111,1128,1138-1145,1166,1169,1174,1177,1182-1183,1186-1188,1194,1203-1204,1209-1210,1213-1215,1221,1230-1232,1237-1238,1241-1242,1250,1259,1261-1262,1656-1840
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewComment.java
+  s_284cb01ff68d9a::t_1e2feefba3afaf 1-449
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewCommentCreate.java
+  s_284cb01ff68d9a::t_e330cca2da665f 1-333
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewCommentListResponse.java
+  s_284cb01ff68d9a::t_6100729425a712 1-314
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewCommentListResponseAllOfResult.java
+  s_284cb01ff68d9a::t_0f1c5a8f4bcf76 1-386
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewCommentResponse.java
+  s_284cb01ff68d9a::t_934786b3d0df96 1-314
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewCommentUpdate.java
+  s_284cb01ff68d9a::t_de0b9997e40f99 1-326
+qase-api-v2-client/pom.xml
+  s_284cb01ff68d9a::t_a038af9f8c86eb 9
+qase-cucumber-v3-reporter/pom.xml
+  s_284cb01ff68d9a::t_e5f1c31eab68a0 8
+qase-cucumber-v4-reporter/pom.xml
+  s_284cb01ff68d9a::t_0ef44a3f1c1db8 8
+qase-cucumber-v5-reporter/pom.xml
+  s_284cb01ff68d9a::t_94755ab0dc291b 8
+qase-cucumber-v6-reporter/pom.xml
+  s_284cb01ff68d9a::t_c0ddac9cbeeac3 8
+qase-cucumber-v7-reporter/pom.xml
+  s_284cb01ff68d9a::t_616e0cbacd6842 8
+qase-cucumber-v8-reporter/pom.xml
+  s_284cb01ff68d9a::t_c82054b55c8d75 8
+qase-java-commons/pom.xml
+  s_284cb01ff68d9a::t_ffcd7d27dd3cc9 9
+qase-junit4-reporter/pom.xml
+  s_284cb01ff68d9a::t_140f193787c062 8
+qase-junit5-reporter/pom.xml
+  s_284cb01ff68d9a::t_2f9b7d83329025 8
+qase-testng-reporter/pom.xml
+  s_284cb01ff68d9a::t_a5ecb411ecd31c 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "997195aefc53d9f9a33d5f9cd1b773851569ce6d",
+  "prompts": {},
+  "sessions": {
+    "s_284cb01ff68d9a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d11c8233-e1c7-487d-8dff-b0cf94797693",
+        "model": "unknown"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
