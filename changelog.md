@@ -1,7 +1,12 @@
 # qase-java 4.1.72
 
-- Updated API clients to the latest specification
-- Fixed the API v1 update models (`TestCaseUpdate`, `DefectUpdate`, `ReviewCommentUpdate` and others): list and map fields that are not set are no longer sent as empty. Before, an update of one field could also remove steps, tags or attachments. To clear a list, set it to an empty list. The getters of these fields now return `null` until the field is set
+## What's new
+
+- Updated API clients to the latest specification: `ReviewsApi` can now list, create, update and delete review comments.
+
+## Bug fixes
+
+- API v1 update models (`TestCaseUpdate`, `DefectUpdate`, `ReviewCommentUpdate` and others) and `ReviewCaseData`, the case fields proposed in a review, sent list and map fields that were not set as empty. An update of one field could also remove steps, tags or attachments. Fields that are not set are no longer sent; an empty list that you set yourself still is. The getters of these fields now return `null` until the field is set, so add items with `addTagsItem(...)` or `tags(...)` instead of `getTags().add(...)`.
 
 # qase-java 4.1.71
 
