@@ -1,0 +1,33 @@
+qase-api-client/src/main/java/io/qase/client/v1/models/CustomFieldUpdate.java
+  s_284cb01ff68d9a::t_9df0e58f1082e8 108
+qase-api-client/src/main/java/io/qase/client/v1/models/DefectUpdate.java
+  s_284cb01ff68d9a::t_6bc8bcd77fd989 82,87,92
+qase-api-client/src/main/java/io/qase/client/v1/models/PlanUpdate.java
+  s_284cb01ff68d9a::t_da0d0f2a4559d4 70
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewCommentUpdate.java
+  s_284cb01ff68d9a::t_308055c8b5882a 64
+qase-api-client/src/main/java/io/qase/client/v1/models/ReviewUpdate.java
+  s_284cb01ff68d9a::t_0bd3a8a1f5681f 61
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedParameterUpdate.java
+  s_284cb01ff68d9a::t_a09c4d3b91e632 65
+qase-api-client/src/main/java/io/qase/client/v1/models/SharedStepUpdate.java
+  s_284cb01ff68d9a::t_c5d189baa0e48e 83
+qase-api-client/src/main/java/io/qase/client/v1/models/TestCaseUpdate.java
+  s_284cb01ff68d9a::t_a54e42986ab2ff 207,212,217,233
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7f9dcdcfe756dfeade782d8973da296d54dc56a7",
+  "prompts": {},
+  "sessions": {
+    "s_284cb01ff68d9a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d11c8233-e1c7-487d-8dff-b0cf94797693",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
