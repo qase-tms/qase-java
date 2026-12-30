@@ -198,12 +198,12 @@ public class ReviewCaseData {
   public static final String SERIALIZED_NAME_ATTACHMENTS = "attachments";
   @SerializedName(SERIALIZED_NAME_ATTACHMENTS)
   @javax.annotation.Nullable
-  private List<String> attachments = new ArrayList<>();
+  private List<String> attachments;
 
   public static final String SERIALIZED_NAME_STEPS = "steps";
   @SerializedName(SERIALIZED_NAME_STEPS)
   @javax.annotation.Nullable
-  private List<ReviewStepData> steps = new ArrayList<>();
+  private List<ReviewStepData> steps;
 
   public static final String SERIALIZED_NAME_TAGS = "tags";
   @SerializedName(SERIALIZED_NAME_TAGS)

@@ -105,7 +105,7 @@ public class CustomFieldUpdate {
   public static final String SERIALIZED_NAME_PROJECTS_CODES = "projects_codes";
   @SerializedName(SERIALIZED_NAME_PROJECTS_CODES)
   @javax.annotation.Nullable
-  private List<String> projectsCodes = new ArrayList<>();
+  private List<String> projectsCodes;
 
   public CustomFieldUpdate() {
   }

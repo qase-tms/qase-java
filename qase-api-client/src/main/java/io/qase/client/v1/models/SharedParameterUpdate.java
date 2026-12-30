@@ -62,7 +62,7 @@ public class SharedParameterUpdate {
   public static final String SERIALIZED_NAME_PROJECT_CODES = "project_codes";
   @SerializedName(SERIALIZED_NAME_PROJECT_CODES)
   @javax.annotation.Nullable
-  private List<String> projectCodes = new ArrayList<>();
+  private List<String> projectCodes;
 
   public static final String SERIALIZED_NAME_IS_ENABLED_FOR_ALL_PROJECTS = "is_enabled_for_all_projects";
   @SerializedName(SERIALIZED_NAME_IS_ENABLED_FOR_ALL_PROJECTS)
